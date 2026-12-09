@@ -221,3 +221,24 @@ proposed and no implementation, validation execution, or release is authorized.
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Trace roles review](../../signals/roles/check/trace-roles-check-2026-09-07.md)
+
+## Nonfunctional controls and discovery trace
+
+| Specification | Existing allocation or disposition |
+|---|---|
+| SPEC-NF-OSW-001 | Offline defaults and the network-denial gate in Verification. |
+| SPEC-NF-OSW-002 | WP-OSW-005 accessibility and reflow, with controlled threshold discovery. |
+| SPEC-NF-OSW-003 | WP-OSW-005 hosted critical-path measurement before numerical budgets. |
+| SPEC-NF-OSW-004 | WP-OSW-009 hosted identity, atomic transition, and retain/restore evidence. |
+| SPEC-NF-OSW-005 | WP-OSW-005 privacy and source/request inspection. |
+| SPEC-UNK-OSW-001 | Discover viewport, zoom, browser, accessibility and target-size cases before Interfaces and Validation acceptance. |
+| SPEC-UNK-OSW-002 | Measure hosted transfer, requests, rendering and interaction before budgets. |
+| SPEC-UNK-OSW-003 | Inventory generated artifact families before accepting applicable work packages. |
+| SPEC-UNK-OSW-004 | Inventory URL parameters and obtain a compatibility decision before Interfaces settles. |
+| SPEC-UNK-OSW-005 | Allocate hosting and rollback in planning and rehearse before release. |
+| SPEC-UNK-OSW-006 | Carry participant and success-threshold discovery to Validation. |
+| SPEC-UNK-OSW-007 | Assign representation ownership in Architecture and control it through Interfaces. |
+| SPEC-UNK-OSW-008 | Keep boundaries provisional pending zoning thresholds in Design and Validation. |
+
+The [specification baseline](SPECIFICATION_BASELINE.md) retains each control's
+full disposition and owner.
