@@ -1,5 +1,6 @@
-# Raw NetCDF inputs are available from the source repository.
+# Raw NetCDF inputs and research PDFs are available from the source repository.
 # The browser uses the published derived JSON, JavaScript, and imagery.
 exclude:
   - "atlas/data/*.nc"
   - "atlas/data/geomar-agulhas/*.nc"
+  - "research/source-data/**/*.pdf"
