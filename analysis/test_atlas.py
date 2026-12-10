@@ -40,7 +40,7 @@ class AtlasTests(unittest.TestCase):
     def test_readme_and_atlas_expose_clear_entry_routes(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         html = HTML.read_text(encoding="utf-8")
-        for token in ("## Three ways in", "Ocean States of the World", "Discover the world within the ocean", "Explore the ocean", "Follow the currents", "See what's changing", "Sources & research"):
+        for token in ("# OCEANIA", "/OCEANIA/atlas/", "/OCEANIA/almanac/", "/OCEANIA/event/", "SOURCE-REGISTER.md"):
             self.assertIn(token, readme)
         for target in ("../figures/osw-fluid-geography.svg", "../HEATMASS.md", "../research/", "README.md", "../SOURCE-REGISTER.md"):
             self.assertIn(f'href="{target}"', html)
@@ -48,9 +48,8 @@ class AtlasTests(unittest.TestCase):
     def test_osw_rebrand_preserves_versioned_observation_interfaces(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         app = APP.read_text(encoding="utf-8")
-        self.assertIn("`OSW` always expands", readme)
-        self.assertIn("The Ocean States", readme)
-        self.assertIn("backward compatibility", readme)
+        self.assertIn("originally published as Ocean States of the World (OSW)", readme)
+        self.assertIn("OCEANLINES observation interfaces retain their names", readme)
         for token in ("window.OCEANLINES_OISST", "window.OCEANLINES_ARGO_TEMPERATURE_ANOMALY", 'oceanlines.oisst.snapshot.v2'):
             self.assertIn(token, app)
         for token in ("window.OSW_RELATION_MATRIX", "window.OSW_RELATION_METHOD", "window.OSW_RELATION_SMOKE"):
@@ -128,7 +127,7 @@ class AtlasTests(unittest.TestCase):
             self.assertIn(token, html)
         for token in ("list.append(item)", "scrollIntoView"):
             self.assertIn(token, app)
-        self.assertIn("Explore the ocean — OSW Atlas", html)
+        self.assertIn("Explore the ocean — OCEANIA Atlas", html)
         self.assertIn("zoneMatches", app)
         self.assertIn(".atlas-shell.observed-mode .zone-panel", css)
 

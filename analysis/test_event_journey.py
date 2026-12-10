@@ -97,8 +97,9 @@ def test_headline_numbers_are_not_copied_into_interface_sources() -> None:
 
 def test_readme_exposes_three_primary_entrances() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "| Explore the ocean | Follow the currents | See what's changing |" in readme
-    assert "[Temperature, heat, and events](event/)" in readme
+    homepage = "https://giodl73-repo.github.io/OCEANIA/"
+    for label, path in (("atlas", "atlas/"), ("motion almanac", "almanac/"), ("event views", "event/")):
+        assert f"[{label}]({homepage}{path})" in readme
 
 
 def test_atlas_exposes_event_journey_in_one_action() -> None:

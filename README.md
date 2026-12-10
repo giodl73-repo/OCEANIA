@@ -1,27 +1,27 @@
-# OSW — Ocean States of the World
+# OCEANIA — An atlas of the world ocean
 
-**Discover the world within the ocean.**
+Where are the places in the ocean, and what connects them? OCEANIA brings
+regions, depths, currents, eddies, and heat events into one atlas. Start with a familiar coast, then follow the water away from it, down
+through the water column, or across a record of change.
 
-Explore its places, follow its currents, and see how it changes.
-A fluid atlas of the world ocean.
+<a href="https://giodl73-repo.github.io/OCEANIA/atlas/"><img src="figures/osw-province-atlas.svg" alt="Schematic cartogram grouping 56 surface-ocean provinces across the Pacific, Indian, Atlantic, Arctic, and Southern oceans" width="880"></a>
 
-[Open the project homepage](index.html) · [About OSW](about.html)
+*This OCEANIA cartogram makes the classic 56 surface-ocean provinces easier to
+compare. Its shapes and areas are schematic. Select it to open the atlas.*
 
-To explore the interactive pages locally, run `python -m http.server 8765`
-from this directory, then open <http://localhost:8765/>. The site uses static
-files; its maps read the datasets already in this checkout.
+## Pick a way into the ocean
 
-## Three ways in
+Start in the [atlas](https://giodl73-repo.github.io/OCEANIA/atlas/) to explore
+regions and depth layers. Follow a current or look for eddy records in the
+[motion almanac](https://giodl73-repo.github.io/OCEANIA/almanac/). Use the
+[event views](https://giodl73-repo.github.io/OCEANIA/event/) to look at temperature,
+heat, and change. Each view brings a different piece of the same ocean into
+focus. The [field guides](guides/) explain what to look for, and the
+[source register](SOURCE-REGISTER.md) shows where the evidence comes from.
 
-| Explore the ocean | Follow the currents | See what's changing |
-|---|---|---|
-| [Maps, regions, and depths](atlas/) | [Currents, eddies, and connections](almanac/) | [Temperature, heat, and events](event/) |
-
-Regions give us places to look. Currents and eddies show movement. Temperature
-and heat reveal change. Explanations alongside the maps help you understand
-what you see. You can start anywhere.
-
-[Learn more in the field guides](guides/) · [Sources & research](research/)
+Open the [live OCEANIA homepage](https://giodl73-repo.github.io/OCEANIA/) or run
+`python -m http.server 8765` from this checkout and open
+<http://localhost:8765/> to explore its bundled maps and datasets locally.
 
 ## Available in this build
 
@@ -43,9 +43,8 @@ checkout and historical release records in [PREVIEW-STATUS.md](PREVIEW-STATUS.md
 - [Contributing and validation](CONTRIBUTING.md).
 - [License](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md), and [citation](CITATION.cff).
 
-**Naming contract:** `OSW` always expands to **Ocean States of the World**.
-In prose, the project may be called **The Ocean States**. Legacy OCEANLINES
-observation interfaces are retained for backward compatibility.
+OCEANIA was originally published as Ocean States of the World (OSW). Existing
+OSW data identifiers and OCEANLINES observation interfaces retain their names.
 
 <details>
 <summary>Earlier README sections</summary>
