@@ -34,6 +34,10 @@ PINNED_MIRRORS = {
     ('leeuwin-deng-2008', 'https://pdfs.semanticscholar.org/21be/8b2802335b0f945b23cde6ece4d5e3647f09.pdf',
      '7e26241e96d5047542f59ee3038f594625b37f5d5216ebeae77c7da51123ae64'):
     ('https://web.archive.org/web/20231201181548id_/https://pdfs.semanticscholar.org/21be/8b2802335b0f945b23cde6ece4d5e3647f09.pdf',),
+    # Raw Internet Archive capture of the IRD copy of the 1988 FAO volume.
+    ('gouriou-atlantic-1988', 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-10/34183.pdf',
+     '5bb0c63ee27bd9f722d1d74c656187b57c0762b854d78abb7cba4546984e3db5'):
+    ('https://web.archive.org/web/20240630212846id_/https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-10/34183.pdf',),
 }
 
 # SOEST's 2026 certificate chains to this Microsoft-trusted root, which is not
