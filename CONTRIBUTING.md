@@ -1,6 +1,6 @@
 # Contributing
 
-OSW welcomes corrections, source improvements, map concepts, and
+OCEANIA welcomes corrections, source improvements, map concepts, and
 reproducible data layers.
 
 Every contribution should preserve these boundaries:

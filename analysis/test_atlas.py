@@ -127,7 +127,7 @@ class AtlasTests(unittest.TestCase):
             self.assertIn(token, html)
         for token in ("list.append(item)", "scrollIntoView"):
             self.assertIn(token, app)
-        self.assertIn("Explore the ocean — OSW Atlas", html)
+        self.assertIn("Explore the ocean — OCEANIA Atlas", html)
         self.assertIn("zoneMatches", app)
         self.assertIn(".atlas-shell.observed-mode .zone-panel", css)
 
