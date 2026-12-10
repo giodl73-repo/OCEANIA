@@ -25,7 +25,8 @@ PINNED_MIRRORS = {
     ('zenk-ngcu-1999', 'https://oceanrep.geomar.de/1816/1/news34.pdf',
      'f38a100dc030a94ce776a914b96ea798dd40c6dc1aac80fce3563806c01a6407'):
     ('https://oceanrep.geomar.de/id/eprint/1816/1/news34.pdf',
-     'https://oceanrep.geomar.de/6814/1/news34.pdf'),
+     'https://oceanrep.geomar.de/6814/1/news34.pdf',
+     'https://web.archive.org/web/20251023152501id_/https://oceanrep.geomar.de/id/eprint/6814/1/news34.pdf'),
     # Same university resource; exact 3,012,493-byte PDF verified 2026-10-12.
     ('qiu-chen-nec-2010', 'https://www.soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',
      'b387e0e05e700fe66b3b2e98ebba56bf2d8151c3b703d37a7aecad43b5675987'):
