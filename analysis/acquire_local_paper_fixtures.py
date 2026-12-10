@@ -19,8 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ('kuroshio-liu-gan-2012', 'leeuwin-deng-2008', 'florida-archer-2017', 'chen-madagascar-2014', 'qiu-chen-nec-2010', 'van-aken-astrid-2003', 'schott-mccreary-2001', 'djakoure-guinea-2017', 'gouriou-atlantic-1988', 'sasaki-kuroshio-extension-2013', 'zenk-ngcu-1999', 'siedler-sonne-1997', 'cresswell-zeehan-2000', 'matsuyama-tsushima-1990', 'glenn-wac-2008', 'fissel-baffin-1982', 'chavanne-adriatic-2007', 'skov-jutland-2019', 'nielsen-jutland-2000', 'melet-solomon-2010', 'tomczak-regional-2005', 'park-acc-2019', 'nilsson-tasman-1980', 'richardson-dwbc-1993', 'wijeratne-australia-2018')
 RETRY_DELAYS = (1, 3)
 TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
-# Byte-identical institutional locations verified 2026-10-09 (Zenk) and
-# 2026-10-12 (Qiu); see the corresponding verification receipts. These are
+# Byte-identical mirrors verified against their acquisition receipts. These are
 # transport alternatives, not permission to substitute another PDF edition.
 PINNED_MIRRORS = {
     ('zenk-ngcu-1999', 'https://oceanrep.geomar.de/1816/1/news34.pdf',
@@ -31,6 +30,10 @@ PINNED_MIRRORS = {
     ('qiu-chen-nec-2010', 'https://www.soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',
      'b387e0e05e700fe66b3b2e98ebba56bf2d8151c3b703d37a7aecad43b5675987'):
     ('https://soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',),
+    # Raw Internet Archive capture of the original Semantic Scholar PDF.
+    ('leeuwin-deng-2008', 'https://pdfs.semanticscholar.org/21be/8b2802335b0f945b23cde6ece4d5e3647f09.pdf',
+     '7e26241e96d5047542f59ee3038f594625b37f5d5216ebeae77c7da51123ae64'):
+    ('https://web.archive.org/web/20231201181548id_/https://pdfs.semanticscholar.org/21be/8b2802335b0f945b23cde6ece4d5e3647f09.pdf',),
 }
 
 # SOEST's 2026 certificate chains to this Microsoft-trusted root, which is not
@@ -107,6 +110,8 @@ def download_url(name, manifest, source_url):
         try:
             with urllib.request.urlopen(request, **options) as response:
                 data = response.read(maximum + 1)
+                if getattr(response, 'status', None) == 202 and not data:
+                    raise urllib.error.URLError('HTTP 202 returned an empty response')
             return verify(name, manifest, data)
         except urllib.error.HTTPError as error:
             error.close()
@@ -131,13 +136,13 @@ def download(name, manifest):
         try:
             data = download_url(name, manifest, url)
             if i:
-                print(f'{name}: verified pinned original from institutional mirror {url}; SHA256 {manifest["sha256"]}', flush=True)
+                print(f'{name}: verified pinned original from mirror {url}; SHA256 {manifest["sha256"]}', flush=True)
             return data
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as error:
             error.add_note(f'{name}: acquisition failed at {url}')
             if i == len(urls) - 1:
                 raise
-            print(f'{name}: transport failed at {url}: {error}; trying verified institutional mirror', flush=True)
+            print(f'{name}: transport failed at {url}: {error}; trying verified mirror', flush=True)
     # Integrity and format exceptions are deliberately not transport fallback.
 
 

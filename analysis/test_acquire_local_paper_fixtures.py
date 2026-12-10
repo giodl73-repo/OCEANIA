@@ -63,6 +63,19 @@ class AcquisitionTests(unittest.TestCase):
             check.assert_called_once_with(name,manifest,DATA)
         self.assertEqual(manifest,before)
 
+    def test_empty_accepted_response_uses_pinned_leeuwin_archive(self):
+        key = next(key for key in PINNED_MIRRORS if key[0] == 'leeuwin-deng-2008')
+        name, url, pin = key
+        manifest = {'source_url': url, 'sha256': pin}
+        empty_responses = [io.BytesIO() for _ in range(3)]
+        for response in empty_responses:
+            response.status = 202
+        with patch('urllib.request.urlopen', side_effect=[*empty_responses, io.BytesIO(DATA)]) as opener, patch('acquire_local_paper_fixtures.verify', return_value=DATA) as check, patch('time.sleep'):
+            self.assertEqual(download(name, manifest), DATA)
+        self.assertEqual([call.args[0].full_url for call in opener.call_args_list],
+                         [url] * 3 + list(PINNED_MIRRORS[key]))
+        check.assert_called_once_with(name, manifest, DATA)
+
     def test_qiu_alias_rejects_changed_pin_or_original_location(self):
         name,manifest,_=self.qiu_mirror_case()
         for receipt in [dict(manifest,sha256=MANIFEST['sha256']),dict(manifest,source_url='https://example.invalid/renamed.pdf')]:
