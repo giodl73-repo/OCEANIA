@@ -30,7 +30,8 @@ PINNED_MIRRORS = {
     # Same university resource; exact 3,012,493-byte PDF verified 2026-10-12.
     ('qiu-chen-nec-2010', 'https://www.soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',
      'b387e0e05e700fe66b3b2e98ebba56bf2d8151c3b703d37a7aecad43b5675987'):
-    ('https://soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',),
+    ('https://soest.hawaii.edu/oceanography/bo/QC_NEC.pdf',
+     'https://web.archive.org/web/20110401155018id_/http://www.soest.hawaii.edu/oceanography/bo/QC_NEC.pdf'),
     # Raw Internet Archive capture of the original Semantic Scholar PDF.
     ('leeuwin-deng-2008', 'https://pdfs.semanticscholar.org/21be/8b2802335b0f945b23cde6ece4d5e3647f09.pdf',
      '7e26241e96d5047542f59ee3038f594625b37f5d5216ebeae77c7da51123ae64'):
