@@ -7,13 +7,13 @@
   ],
   "status": "editorial_original_review_extraction_scientific_review_pending",
   "source_document_file": "research/source-data/melet-solomon-2010/journal-article.pdf",
-  "source_document_bytes": 6048321,
-  "source_document_sha256": "9d41af95d2ccbcee1e1469ea45d703d9cb1005ce6d1701896f4a94b5e8f1da3d",
+  "source_document_bytes": 6044085,
+  "source_document_sha256": "67fab301db144177198c82d270f3f35c442e86eddd313e7ce07b4f3ced3915a9",
   "acquisition_file": "research/source-data/melet-solomon-2010/acquisition.json",
-  "acquisition_sha256": "f58625238cf51e5da47e4c426dd377b3fccdfc1d37830579d789c5f88936062a",
+  "acquisition_sha256": "3222b7a1db016a719730b2a5fe5214d326c05a305014dc490a6634aa82da455e",
   "protocol_file": "plans/solomon-coastal-confinement-protocol-v1.md",
   "protocol_sha256": "9d655328755bb95edaeaafbff95263a0a7b6799740c3c1eeaee7892c10c4699d",
-  "source_access": "19-page HAL original (cover plus 18 journal pages) acquired unchanged; selected PDF pages 1–8, 13–16 and 19 visually reviewed. No full-study reproduction or source velocity digitization.",
+  "source_access": "19-page archived HAL v1 copy reverified 2026-12-10 against section 5c and Figure 12. The original review date and evidence limits are retained.",
   "source_license": "AMS copyright; original remains ignored.",
   "measurements": [
     {

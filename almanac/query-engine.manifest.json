@@ -23,7 +23,7 @@
     "rust/osw-query/src/taxonomy.rs": "ac5fc73e6de021717d12fc3743c53b8652e2ce7d0044bafbf49e04e3f3cc2889",
     "figures/ocean-motion-dashboard-ground.svg": "2164743ffb9c7e4748adabb9aeef554400ed0bdc2c504d64cc83481603726e79",
     "almanac/query-engine.wasm": "5b20a27e61e0286127be6ea53efdb4166999576dc6165731187f44ec68e739eb",
-    "almanac/query-data.json": "3a0978d5c1bea9dfe62e862b96ae326a66cef6a1ce3f8c4920324470c5d92753",
+    "almanac/query-data.json": "2b31d58423f639b5bcdbf3a1ce4fb341a8065f38b267cc5fbd2e941ad0051ac4",
     "rust/osw-query/src/dashboard.rs": "3984ab90bfdf292643476b44a8f78cdb09bf3fb91e02f2a231de217f7c4b22f5",
     "rust/osw-query/src/dashboard_map.rs": "314d2116f503a8582f7b0929b89b1a7fa64eadb6a35f4dfeb90e9162d87df9e7",
     "rust/osw-query/src/dashboard_beck.rs": "e8a64d918c6e1f612b70602ec13d0fc1294a94b10f4e0126fc45fbb171954ead",
@@ -62,7 +62,7 @@
     "rust/osw-query/src/index_noaa.rs": "1126889fb7b8e0a32c8c74f96ac4c57025b22a774c040b25d1ec3226fa680fe7",
     "rust/osw-query/src/index_support.rs": "334a6c157229746a3d89f37a7bb8c5d1167cea930a949c9bc66dc3acd6c3a75c",
     "rust/osw-query/src/index_map.rs": "b6106c358d9156a8e37d2358add8c9594ac20e34c2db4859ee38bbebe915ab0b",
-    "almanac/index-catalog.json": "795b9d80afad35ddeade3b75137177bce025a86ad59fcca8fd8db001876bec80",
-    "almanac/index-data.json.gz": "2cb45664adb5bd24e88167e07ec26105817f21f00dd52729275c86e15991ebe3"
+    "almanac/index-catalog.json": "4f79ad5f2c2bb90cf3c9a131b377600ee60639f472a917f8fc2113f42868f353",
+    "almanac/index-data.json.gz": "5ab9a087d7dfe784514bd23ab39d5ca5033f46005b71819c07c3fe73e325f946"
   }
 }

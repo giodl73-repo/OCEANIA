@@ -38,6 +38,10 @@ PINNED_MIRRORS = {
     ('gouriou-atlantic-1988', 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-10/34183.pdf',
      '5bb0c63ee27bd9f722d1d74c656187b57c0762b854d78abb7cba4546984e3db5'):
     ('https://web.archive.org/web/20240630212846id_/https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers11-10/34183.pdf',),
+    # Raw archive capture of the WHOI copy, for transport failures.
+    ('richardson-dwbc-1993', 'https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2018/11/Richardson-Schmits-1993-jgr-floats.pdf',
+     '86f96a7853fee735c2ba24fca3ab64cf2232871941e1fc4a46b3b00079c2ce53'):
+    ('https://web.archive.org/web/20240407224553id_/https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2018/11/Richardson-Schmits-1993-jgr-floats.pdf',),
 }
 
 # SOEST's 2026 certificate chains to this Microsoft-trusted root, which is not

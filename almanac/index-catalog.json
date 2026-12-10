@@ -852,8 +852,8 @@
     },
     {
       "path": "research/solomon-melet-2010-coastal-confinement-scope-audit.json",
-      "source_sha256": "033bec8ce091f74f941ed244966c1169555e09f7613f8e1cade7b94444c1a22a",
-      "source_bytes": 13181,
+      "source_sha256": "19ae4bc6cdb44bbd9ffa21812f3008cf972f5d10d649a34786f7328aa16190f5",
+      "source_bytes": 13134,
       "root_kind": "object",
       "source_schema": "osw.original-regional-width-scope-audit.v1",
       "optional": false
@@ -1028,8 +1028,8 @@
     },
     {
       "path": "research/source-data/melet-solomon-2010/acquisition.json",
-      "source_sha256": "f58625238cf51e5da47e4c426dd377b3fccdfc1d37830579d789c5f88936062a",
-      "source_bytes": 1189,
+      "source_sha256": "3222b7a1db016a719730b2a5fe5214d326c05a305014dc490a6634aa82da455e",
+      "source_bytes": 1543,
       "root_kind": "object",
       "source_schema": "osw.local-paper-acquisition.v1",
       "optional": false
@@ -1260,11 +1260,11 @@
     }
   ],
   "source_count": 157,
-  "source_bytes": 76984629,
-  "bundle_sha256": "b7cc982d217c5faadd47b937f3c4ed3d71bc54c32070a27eae511505d4b9a69b",
-  "compressed_sha256": "2cb45664adb5bd24e88167e07ec26105817f21f00dd52729275c86e15991ebe3",
-  "bundle_bytes": 86156763,
-  "compressed_bytes": 5515261,
+  "source_bytes": 76984936,
+  "bundle_sha256": "af37ae4f27c4299963e3005d088cc315a60c1c74540267712a3a98adcb435632",
+  "compressed_sha256": "5ab9a087d7dfe784514bd23ab39d5ca5033f46005b71819c07c3fe73e325f946",
+  "bundle_bytes": 86157092,
+  "compressed_bytes": 5515404,
   "scope": "Exact original JSON sources. File-scoped query addresses are not persistent identities or new current/eddy membership claims.",
   "input_sha256": {
     "almanac/index-sources.json": "3401eb54206505a8e21ed551ea88c66caf587e407829324ec2e4a6815431a4d7",
