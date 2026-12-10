@@ -222,3 +222,9 @@ external effect is authorized.
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Final Review roles check](../../signals/roles/check/final-vtrace-review-roles-check-2026-09-07.md)
+
+## Recorded review lane
+
+| Lane | Required | Decision | Evidence |
+|---|---|---|---|
+| Planning baseline and WP-OSW-001 pulse 001-A entry | Yes | Pass with risk for the bounded entry decision | The stage dispositions and review result above record the native-role fixed point and its conditions. |
