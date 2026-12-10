@@ -22,7 +22,7 @@
     "rust/osw-query/src/network.rs": "56a6c912e20bad2b3087c2ec2d5ae53d8699c0aa37ccfa8b85c1970145d8a47a",
     "rust/osw-query/src/taxonomy.rs": "ac5fc73e6de021717d12fc3743c53b8652e2ce7d0044bafbf49e04e3f3cc2889",
     "figures/ocean-motion-dashboard-ground.svg": "2164743ffb9c7e4748adabb9aeef554400ed0bdc2c504d64cc83481603726e79",
-    "almanac/query-engine.wasm": "5b20a27e61e0286127be6ea53efdb4166999576dc6165731187f44ec68e739eb",
+    "almanac/query-engine.wasm": "f4b45cdf06796331005378cb6b457398fc6702eb70f5de7d4e3a9f8b07495ad6",
     "almanac/query-data.json": "2b31d58423f639b5bcdbf3a1ce4fb341a8065f38b267cc5fbd2e941ad0051ac4",
     "rust/osw-query/src/dashboard.rs": "3984ab90bfdf292643476b44a8f78cdb09bf3fb91e02f2a231de217f7c4b22f5",
     "rust/osw-query/src/dashboard_map.rs": "314d2116f503a8582f7b0929b89b1a7fa64eadb6a35f4dfeb90e9162d87df9e7",

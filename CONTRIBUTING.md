@@ -28,6 +28,12 @@ Get-ChildItem -Filter "*.py" | ForEach-Object { python -m py_compile $_.FullName
 node --check ..\atlas\app.js
 ```
 
+If a checked source audit changes, regenerate its affected query and index data
+and rebuild the shipped browser engine with the pinned Rust toolchain using the
+[query engine build script](analysis/build_rust_query_engine.py). The browser
+engine embeds reviewed source text. Run the shipped WASM checks against the
+regenerated data and binary together before opening a release PR.
+
 Atlas releases are reviewed through the functional lenses in [`.roles/`](.roles/ROLE.md).
 The synthesized review belongs under `signals/roles/check/` and records its
 source commit, selected roles, severities, and verdict. These internal lenses
