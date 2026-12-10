@@ -43,6 +43,15 @@ PINNED_MIRRORS = {
     ('richardson-dwbc-1993', 'https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2018/11/Richardson-Schmits-1993-jgr-floats.pdf',
      '86f96a7853fee735c2ba24fca3ab64cf2232871941e1fc4a46b3b00079c2ce53'):
     ('https://web.archive.org/web/20240407224553id_/https://www2.whoi.edu/staff/prichardson/wp-content/uploads/sites/75/2018/11/Richardson-Schmits-1993-jgr-floats.pdf',),
+    ('siedler-sonne-1997', 'https://oceanrep.geomar.de/id/eprint/2244/1/IFM-BER_288.pdf',
+     'cc9e293b98a47581b9d162c63781af1e5842d6aa0de403a7f06941ea7e6f4cca'):
+    ('https://web.archive.org/web/20240216221142id_/https://oceanrep.geomar.de/id/eprint/2244/1/IFM-BER_288.pdf',),
+    ('cresswell-zeehan-2000', 'https://eprints.utas.edu.au/13585/7/2000_Cresswell_Currents_rst.pdf',
+     '159b1c3e9b57fc9ef726cc7ce8744574b14ccfb61174dcfbb8ffc60fcfef4175'):
+    ('https://web.archive.org/web/20190427163835id_/https://eprints.utas.edu.au/13585/7/2000_Cresswell_Currents_rst.pdf',),
+    ('nielsen-jutland-2000', 'https://www.dmi.dk/fileadmin/Rapporter/SR/sr00-15.pdf',
+     '29e027afd56877b6acec02382a8a6a2e5b2ecce24572171c2e15c1f1ae071525'):
+    ('https://web.archive.org/web/20180315093633id_/http://www.dmi.dk/fileadmin/Rapporter/SR/sr00-15.pdf',),
 }
 
 # SOEST's 2026 certificate chains to this Microsoft-trusted root, which is not
