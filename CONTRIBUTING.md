@@ -17,9 +17,9 @@ Run the complete local checks before proposing a change:
 
 Two graph-extraction checks require checksum-pinned journal originals. They are
 excluded from Git and acquired separately with
-`python analysis/acquire_local_paper_fixtures.py`. CI performs this acquisition
-before running the offline checks. A changed or unavailable source fails visibly;
-the source-validation assertions are not skipped.
+`python analysis/acquire_local_paper_fixtures.py`. Run this before the local
+offline suite. GitHub CI builds the browser engine from the locked Rust
+dependencies.
 
 ```powershell
 cd analysis
