@@ -151,6 +151,36 @@ detect orphans.
   FIX-OSW-020. Fixture-to-contract/package ownership is controlled by
   `VERIFICATION.md`; all remain target pending.
 
+## Nonfunctional constraints and discovery trace
+
+The specification baseline owns the constraint definitions, discovery
+owners, and evidence status. The links below identify where verification
+or discovery is tracked. See the [specification baseline](SPECIFICATION_BASELINE.md),
+[verification matrix](VERIFICATION.md), and [validation scenarios](VALIDATION.md).
+
+| Specification ID | Verification or discovery path |
+|---|---|
+| SPEC-NF-OSW-001 | VFY-OSW-019 covers offline operation and optional dependency isolation. |
+| SPEC-NF-OSW-002 | VFY-OSW-010 covers accessibility. SPEC-UNK-OSW-001 owns the test matrix. |
+| SPEC-NF-OSW-003 | VFY-OSW-011 records request and performance measurements. SPEC-UNK-OSW-002 owns the baseline. |
+| SPEC-NF-OSW-004 | VFY-OSW-017 and VFY-OSW-018 cover release reconciliation and retain-or-restore. |
+| SPEC-NF-OSW-005 | TR-OSW-034 connects privacy to VFY-OSW-011 and VFY-OSW-013. |
+| SPEC-UNK-OSW-001 | HARBOR carries viewport and assistive-technology cases to Interfaces and Validation. |
+| SPEC-UNK-OSW-002 | KEEL measures hosted performance for Design and Validation. |
+| SPEC-UNK-OSW-003 | KEEL inventories generated artifacts before work package acceptance. |
+| SPEC-UNK-OSW-004 | HARBOR carries URL versioning and compatibility policy to Interfaces and VFY-OSW-007. |
+| SPEC-UNK-OSW-005 | LOGBOOK carries hosting proof and rollback to Architecture and Implementation Plan, with rehearsal in VFY-OSW-018. |
+| SPEC-UNK-OSW-006 | BEACON carries external participants and success thresholds to Validation. |
+| SPEC-UNK-OSW-007 | SOUNDER carries shared evidence representation to Architecture and Interfaces. |
+| SPEC-UNK-OSW-008 | CURRENT carries zoning criteria to Design and Validation. |
+
+### Trace review
+
+LOGBOOK checked coverage against the specification baseline. KEEL checked
+the verification references and retained their pending status. HARBOR,
+BEACON, SOUNDER, and CURRENT retain the discovery obligations named above.
+The review is scoped to documentation traceability.
+
 ## Evidence-state ledger
 
 | Evidence class | Current state | Controlling source | Promotion rule |
