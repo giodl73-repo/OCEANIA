@@ -222,3 +222,20 @@ external effect is authorized.
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Final Review roles check](../../signals/roles/check/final-vtrace-review-roles-check-2026-09-07.md)
+
+## Planning baseline review lanes
+
+This table indexes the eight native roles covered by the recorded
+2026-09-07 implementation-entry review. The decision applies to that
+reviewed baseline and its bounded first pulse.
+
+| Lane | Required | Decision | Evidence boundary |
+|---|---|---|---|
+| CURRENT — Physical oceanography | Yes | pass_with_risk | The planning gate preserves physical claim limits and reserves scientific acceptance for the controlled scenarios. |
+| SOUNDER — Climate-data stewardship | Yes | pass_with_risk | The review records source and receipt controls. Package evidence still has to establish custody. |
+| CHART — Ocean cartography | Yes | pass_with_risk | The design records map and display constraints. Rendered proof is due in the affected packages. |
+| BEACON — Public-science editing | Yes | pass_with_risk | The scope and mission trace are recorded. Human interpretation evidence remains due in Validation. |
+| HARBOR — Accessibility | Yes | pass_with_risk | The review retains the open responsive thresholds and browser validation cases. |
+| KEEL — Reproducibility engineering | Yes | pass_with_risk | The offline baseline passed in the recorded review. Target verification remains pending. |
+| LOGBOOK — Repository stewardship | Yes | pass_with_risk | The manifest and entry checkpoint define the decision. Later work and publication require their own gates. |
+| ORBIT — Planetary comparison | Yes | pass_with_risk | The baseline retains the scope of comparison. WP-OSW-008 remains proposed. |
