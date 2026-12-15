@@ -1,5 +1,7 @@
 ---
 name: chart
+slug: chart
+tier: core
 version: "1.0"
 archetype: ocean-cartographer
 tiebreaker_position: 3

@@ -1,5 +1,7 @@
 ---
 name: current
+slug: current
+tier: core
 version: "1.0"
 archetype: physical-oceanographer
 tiebreaker_position: 1

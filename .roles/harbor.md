@@ -1,5 +1,7 @@
 ---
 name: harbor
+slug: harbor
+tier: core
 version: "1.0"
 archetype: accessibility-reviewer
 tiebreaker_position: 5
