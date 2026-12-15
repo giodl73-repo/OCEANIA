@@ -1,5 +1,7 @@
 ---
 name: keel
+slug: keel
+tier: core
 version: "1.0"
 archetype: reproducibility-engineer
 tiebreaker_position: 6

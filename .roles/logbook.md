@@ -1,5 +1,7 @@
 ---
 name: logbook
+slug: logbook
+tier: core
 version: "1.0"
 archetype: repository-steward
 tiebreaker_position: 7

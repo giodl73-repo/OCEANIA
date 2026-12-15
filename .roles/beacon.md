@@ -1,5 +1,7 @@
 ---
 name: beacon
+slug: beacon
+tier: core
 version: "1.0"
 archetype: public-science-editor
 tiebreaker_position: 4

@@ -1,5 +1,7 @@
 ---
 name: sounder
+slug: sounder
+tier: core
 version: "1.0"
 archetype: climate-data-steward
 tiebreaker_position: 2

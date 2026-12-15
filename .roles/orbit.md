@@ -1,5 +1,7 @@
 ---
 name: orbit
+slug: orbit
+tier: core
 version: "1.0"
 archetype: planetary-comparison-reviewer
 tiebreaker_position: 8
