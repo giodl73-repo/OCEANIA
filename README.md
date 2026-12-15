@@ -40,7 +40,7 @@ checkout and historical release records in [PREVIEW-STATUS.md](PREVIEW-STATUS.md
 - [Roadmap](ROADMAP.md) and [project history](HISTORY.md).
 - [Original project directory and development notes](research/PROJECT-NOTES.md).
 - [Methods](atlas/README.md), [source register](SOURCE-REGISTER.md), and [bibliography](REFERENCES.bib).
-- [Contributing and validation](CONTRIBUTING.md).
+- [Contributing and validation](CONTRIBUTING.md), including the [workbench acceptance replay](ACCEPTANCE.md).
 - [License](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md), and [citation](CITATION.cff).
 
 OCEANIA was originally published as Ocean States of the World (OSW). Existing
