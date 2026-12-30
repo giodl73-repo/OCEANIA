@@ -485,7 +485,7 @@ cannot be treated as implemented behavior.
 - [Specification Baseline](SPECIFICATION_BASELINE.md)
 - [Requirements](REQUIREMENTS.md)
 - [PITFALL register](../../design/pitfalls/README.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [Native roles](../../.roles/ROLE.md)
 
 The native-role fixed-point review is recorded in

@@ -202,4 +202,4 @@ The registry now has a compact [visual matrix and decision path](13-HOW-TO-NAME-
 Its companion [evidence receipts](14-EVIDENCE-RECEIPTS.md) show how an actual
 field passes—or does not yet test—the identity requirements behind these names.
 
-[Field Guide index](README.md) · [Sea Ice, Polynyas, and Ocean Cavities](11-SEA-ICE-POLYNYAS-AND-OCEAN-CAVITIES.md) · [Classification](../CLASSIFICATION.md)
+[Field Guide index](README.md) · [Sea Ice, Polynyas, and Ocean Cavities](11-SEA-ICE-POLYNYAS-AND-OCEAN-CAVITIES.md) · [Classification](CLASSIFICATION.md)

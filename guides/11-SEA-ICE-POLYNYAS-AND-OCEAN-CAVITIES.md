@@ -195,7 +195,7 @@ contracts rather than drawing an arrow from offshore warmth directly to melt.
 
 [See Nordic seasonal context](../figures/osw-m4-oras5-nordic-remainder-context-2018.svg) ·
 [inspect its receipt](../research/osw-m4-oras5-nordic-remainder-context-2018.json) ·
-[read the Antarctic mechanism boundary](../OCEANREALMS.md) ·
+[read the Antarctic mechanism boundary](../research/studies/OCEANREALMS.md) ·
 [inspect Guide 11 evidence](../signals/discover/websearch/sea-ice-polynyas-ocean-cavities-websearch-2026-09-05.md)
 
 ## Planetary connection
@@ -229,4 +229,4 @@ The next guide should connect biological and chemical objects—oxygen layers,
 hypoxia, carbon, nutrients, blooms, and ecosystems—to the physical carrier,
 boundary, motion, and transformation grammar established here.
 
-[Field Guide index](README.md) · [Plumes, Upwelling, and Vertical Exchange](10-PLUMES-UPWELLING-AND-VERTICAL-EXCHANGE.md) · [Classification](../CLASSIFICATION.md)
+[Field Guide index](README.md) · [Plumes, Upwelling, and Vertical Exchange](10-PLUMES-UPWELLING-AND-VERTICAL-EXCHANGE.md) · [Classification](CLASSIFICATION.md)

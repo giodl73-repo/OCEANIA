@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two widths of the Gulf Stream · OSW</title>
+  <meta name="description" content="Compare how two Gulf Stream studies defined the current’s width.">
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="atlas-journeys.css">
+  <script src="preview-data.js" defer></script>
+  <script src="gulf-stream-widths.js" defer></script>
+</head>
+<body class="section-page">
+  <a class="skip" href="#main">Skip to the comparison</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas"><a href="public-map.html?atlas-feature=current%3Agulf-stream">Back to the Gulf Stream</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="section-intro" aria-labelledby="section-title">
+      <div>
+        <h1 id="section-title">Why do studies report different Gulf Stream widths?</h1>
+        <p class="section-lead">Follow two published estimates and see what each study counted as the current’s edge.</p>
+      </div>
+      <figure class="section-map">
+        <img src="../figures/osw-gulf-stream-relief-gebco-2026.webp" width="896" height="448" alt="Shaded relief of the western North Atlantic and eastern North America">
+        <figcaption>Western North Atlantic relief from <a href="https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa">GEBCO_2026</a>.</figcaption>
+      </figure>
+    </section>
+    <section class="width-panel" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Compare the two estimates</h2>
+      <div class="section-status">
+        <p id="width-status" role="status">Loading the checked study records…</p>
+        <button type="button" id="retry-widths" hidden>Retry comparison</button>
+      </div>
+      <div class="width-cases" id="width-cases" hidden></div>
+      <p class="section-footnote">Each estimate applies to the place, time, and edge definition used in its study.</p>
+    </section>
+    <footer class="section-sources">
+      <a href="../research/gulf-stream-published-width-definitions-scope-audit.json">OSW evidence record</a>
+      <a href="../figures/gulf-stream-published-width-definitions.svg">Technical comparison figure</a>
+      <a href="kuroshio-extension-section.html">Look below the Kuroshio Extension</a>
+    </footer>
+  </main>
+</body>
+</html>

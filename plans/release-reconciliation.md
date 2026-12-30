@@ -12,8 +12,8 @@ actual Git branch and hosted target:
 - `README.md` primary entrances and currently released Atlas status;
 - `PREVIEW-STATUS.md` Atlas 08–10 review history and later motion/D-series
   evidence;
-- `MOTION.md` scope versus completed exchange-program evidence;
-- `PUBLICATION-CHECKLIST.md` validation, visual review, version, and owner
+- `research/studies/MOTION.md` scope versus completed exchange-program evidence;
+- `docs/releases/PUBLICATION-CHECKLIST.md` validation, visual review, version, and owner
   decisions;
 - `SOURCE-REGISTER.md` sources/limitations for every promoted view;
 - `CITATION.cff` version and release metadata; and

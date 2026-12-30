@@ -218,7 +218,7 @@ external effect is authorized.
 - [Verification](VERIFICATION.md)
 - [Validation](VALIDATION.md)
 - [Trace](TRACE.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Final Review roles check](../../signals/roles/check/final-vtrace-review-roles-check-2026-09-07.md)

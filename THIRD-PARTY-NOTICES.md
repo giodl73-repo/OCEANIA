@@ -297,6 +297,31 @@ heterogeneous source types, carries vertical-datum limitations, and must not be
 used for navigation. Exact OPeNDAP requests and response hashes are recorded in
 the source receipt; the full responses are not redistributed in this stage.
 
+The public-facing atlas uses shade-relief imagery based on the GEBCO_2026 Grid
+as geographic context. Its local display asset, `figures/osw-ocean-relief-gebco-2026.webp`,
+uses WMS layer `GEBCO_2026` from `https://wms.gebco.net/2026/mapserv`.
+The WMS 1.3.0 request uses EPSG:4326 and a latitude–longitude bounding box
+of `-90,-180,90,180` at 4096 × 2048 pixels. The downloaded JPEG has SHA-256
+`0be702402611f7a5357edf6e5d66faf1644544c0579b3f34fae4f798576f20f0`.
+Resizing to 3200 × 1600 with Lanczos resampling, applying a 1.45-pixel Gaussian
+filter, and encoding as WebP with quality 40 and method 6 used Pillow 12.1.0.
+The image serves as a basemap for the independently sourced OSW feature geometry.
+
+The optional Agulhas close-up uses the same WMS layer and projection at
+`-45,4,-22,50` and 1600 × 800 pixels. The JPEG SHA-256 is
+`cc670a1330b40c8e59cd10edb86fb8cf6b9a87d4745985ef0d7e1be01d7a2aef`.
+The included `figures/osw-agulhas-relief-gebco-2026.webp` was resized with
+Lanczos to 896 × 448, smoothed with a 0.95-pixel Gaussian filter, and encoded as
+WebP with quality 36 and method 6 using the same Pillow version.
+
+The Gulf Stream and Kuroshio close-ups use the same 1600 × 800 WMS export,
+projection, resize, and smoothing as the Agulhas close-up, with WebP quality 40.
+
+| Close-up | WMS bounding box (south, west, north, east) | Downloaded JPEG SHA-256 |
+|---|---|---|
+| Gulf Stream | `24,-93,49,-43` | `161da8bd2d6f30f90c6d3d4d704c4548cee31a63ee1d9070f901a550f78822dd` |
+| Kuroshio | `20,110,45,160` | `320add32c312b14476d2ce39d46b84488a85d648cf82623f9033f4904a4497e6` |
+
 ### Alaska Coastal Current source-defined extent
 
 Stabeno et al. (2016), *Long-term observations of Alaska Coastal Current in
@@ -373,6 +398,40 @@ attributed facts and paraphrased scope with original citations; neither figures,
 model fields nor observed current profiles are redistributed in this candidate.
 New reference-route vertices are explicitly OSW editorial choices.
 
+
+## GEBCO undersea feature names
+
+[IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net](https://www.gebco.net/data-products/undersea-feature-names).
+The [inventory](almanac/seafloor-inventory.html) uses the approved 2026-12-27
+export and API records. The names, exact terms, reference geometry, reported
+dimensions, name origins, additional notes, discovery and proposal credits,
+years and associated meetings come from that snapshot. The atlas calculates
+distances between locators and derives geometry and terrain measurements.
+[Evidence and limits](research/seafloor-gazetteer-v1.md#name-and-discovery)
+
+## GEBCO 2026 locator cells
+
+The seafloor inventory, local terrain maps and supplementary mapped surveys
+sample the GEBCO_2026 surface elevation and Type Identifier grids at native
+resolution. Ten Antarctic views also sample the separate sub-ice topography
+grid for signed bed elevations. The cloud-optimized GeoTIFFs were repackaged
+by Qiusheng Wu from the GEBCO geographic tiles. The [terrain packs](almanac/seafloor-terrain/manifest.json)
+and [survey archives](research/source-data/seafloor-gazetteer-v1/) retain the
+sampled evidence. OSW derives the shaded relief, slopes, sections, widths
+and local footprints. These products are unsuitable for navigation.
+[GEBCO 2026 Grid](https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid) ·
+[Source Cooperative GeoTIFFs](https://source.coop/giswqs/gebco-bathymetry)
+
+## Global Multi-Resolution Topography Synthesis
+
+The Axial and Cobb Seamount comparisons use masked GMRT GridServer extracts from the
+**Global Multi-Resolution Topography (GMRT) Synthesis**, distributed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+The unchanged NetCDF responses are `6561/gmrt-summit-cell.nc` and `629/gmrt-summit-cell.nc` inside
+`research/source-data/seafloor-gazetteer-v1/seamount-windows.zip`. OSW clips
+valid nodes to each matched GEBCO cell and reports the positive-down depth range
+and median. [GMRT terms and attribution](https://gmrt.org/about/terms_of_use.php) ·
+[Ryan et al. (2009), Global Multi-Resolution Topography synthesis](https://doi.org/10.1029/2008GC002332)
 
 ## NOAA/AOML AB0505 LADCP data
 

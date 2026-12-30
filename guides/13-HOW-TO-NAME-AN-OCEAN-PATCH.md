@@ -129,7 +129,7 @@ only visual. [Guide 07](07-OCEANS-AND-GAS-GIANTS.md) develops that test.
 ## Use the full system
 
 The [Field Guide index](README.md) provides the domain chapters. The
-[classification](../CLASSIFICATION.md) defines the facets. The
+[classification](CLASSIFICATION.md) defines the facets. The
 [object registry](../research/ocean-object-classification.csv) and
 [relation graph](../research/ocean-object-relations.csv) are the machine-readable
 sources behind this overview.

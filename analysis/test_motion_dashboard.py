@@ -203,6 +203,16 @@ class DashboardEvidenceTests(unittest.TestCase):
         self.assertEqual(svg.get('viewBox'),'60 90 1480 740')
         self.assertTrue(any(e.get('class')=='province-field' for e in svg))
         self.assertTrue(any(e.get('class')=='province-labels' for e in svg))
+        overlay = ET.parse(ROOT / 'figures/osw-ocean-province-boundaries.svg').getroot()
+        original = next(element for element in svg if element.get('class') == 'province-field')
+        outlines = overlay.find('{*}g')
+        self.assertEqual(overlay.get('viewBox'), svg.get('viewBox'))
+        self.assertEqual(outlines.get('mask'), original.get('mask'))
+        self.assertEqual(outlines.get('fill'), 'none')
+        self.assertEqual(
+            [path.get('d') for path in outlines],
+            [province.find('{*}path').get('d') for province in original if province.get('data-code')],
+        )
 
     def test_scope_note_does_not_turn_integration_span_into_width(self):
         rows = {row['id']: row for row in build()['entries']}

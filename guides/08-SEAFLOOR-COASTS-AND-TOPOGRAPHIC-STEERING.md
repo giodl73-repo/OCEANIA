@@ -143,7 +143,7 @@ the remaining dynamics are otherwise identical.
 
 ## Next
 
-[Waves, Tides, and Oscillations](../CLASSIFICATION.md#next-research-layers) will
+[Waves, Tides, and Oscillations](CLASSIFICATION.md#next-research-layers) will
 separate energy propagation and periodic motion from bulk water transport.
 
-[Field Guide index](README.md) · [Gates, Transports, and Relays](04-GATES-TRANSPORTS-AND-RELAYS.md) · [Classification](../CLASSIFICATION.md)
+[Field Guide index](README.md) · [Gates, Transports, and Relays](04-GATES-TRANSPORTS-AND-RELAYS.md) · [Classification](CLASSIFICATION.md)

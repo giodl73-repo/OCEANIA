@@ -1,126 +1,91 @@
-# OCEANIA — An atlas of the world ocean
+# OCEANIA · An atlas of the world ocean
 
-Where are the places in the ocean, and what connects them? OCEANIA brings
-regions, depths, currents, eddies, and heat events into one atlas. Start with a familiar coast, then follow the water away from it, down
-through the water column, or across a record of change.
+**OCEANIA** is a research atlas of the world ocean, from currents,
+eddies and fronts to the named features of the seafloor. Explore where water
+moves, how heat crosses ocean boundaries and what lies beneath a route.
 
-<a href="https://giodl73-repo.github.io/OCEANIA/atlas/"><img src="figures/osw-province-atlas.svg" alt="Schematic cartogram grouping 56 surface-ocean provinces across the Pacific, Indian, Atlantic, Arctic, and Southern oceans" width="880"></a>
+OCEANIA was originally published as **Ocean States of the World (OSW)**.
+Existing OSW data identifiers and OCEANLINES observation interfaces retain their names.
 
-*This OCEANIA cartogram makes the classic 56 surface-ocean provinces easier to
-compare. Its shapes and areas are schematic. Select it to open the atlas.*
+[![validate](https://github.com/giodl73-repo/OCEANIA/actions/workflows/validate.yml/badge.svg)](https://github.com/giodl73-repo/OCEANIA/actions/workflows/validate.yml)
 
-## Pick a way into the ocean
+## Enter OCEANIA
 
-Start in the [atlas](https://giodl73-repo.github.io/OCEANIA/atlas/) to explore
-regions and depth layers. Follow a current or look for eddy records in the
-[motion almanac](https://giodl73-repo.github.io/OCEANIA/almanac/). Use the
-[event views](https://giodl73-repo.github.io/OCEANIA/event/) to look at temperature,
-heat, and change. Each view brings a different piece of the same ocean into
-focus. The [field guides](guides/) explain what to look for, and the
-[source register](SOURCE-REGISTER.md) shows where the evidence comes from.
+**[Open the OCEANIA site](https://giodl73-repo.github.io/OCEANIA/)** for the
+working atlas. This repository also includes the full seafloor
+collection, the larger eddy register and regional studies. To run it locally,
+start `python -m http.server 8000 --bind 127.0.0.1` from the repository root.
+Open the [local seafloor map](http://127.0.0.1:8000/almanac/seafloor-inventory.html?map=world&feature=1463#inventory-world)
+or [local ocean atlas](http://127.0.0.1:8000/atlas/).
 
-Open the [live OCEANIA homepage](https://giodl73-repo.github.io/OCEANIA/) or run
-`python -m http.server 8765` from this checkout and open
-<http://localhost:8765/> to explore its bundled maps and datasets locally.
+| Explore the ocean | Follow heat | Inspect evidence |
+|---|---|---|
+| **[Open the interactive atlas →](atlas/)**<br>Explore 56 ocean states, 36 shaped features, and the Atlas 10 depth ladder. | **[Follow one warm event →](event/)**<br>Follow a marine heatwave through five evidence screens. | **[Open the Exchange Observatory →](exchange/)**<br>Inspect state contents, exchange, stability and evidence across 128 borders. |
 
-## Available in this build
+[Open the full annotated map](figures/osw-fluid-geography.svg) ·
+[Browse the ocean motion almanac](almanac/) ·
+[Compare ocean-first projections](projections/)
 
-This checkout is a **working atlas preview**. It contains the Atlas 10 depth
-ladder, motion almanac, [ocean depths](column/), and [exchange comparisons](exchange/).
-Views identify their source, dates, and limitations. Dated datasets and model
-examples are not a live feed, a forecast, or a complete heat budget.
+## What the working atlas covers
 
-These pages retain their working-preview status. Scientific-release decisions remain separate.
-Some motion data remains subject to source-use review, as stated on its pages.
-[About this build](about.html#status) explains the distinction between this
-checkout and historical release records in [PREVIEW-STATUS.md](PREVIEW-STATUS.md).
+| Collection | What you can explore | Start here |
+|---|---|---|
+| **Currents** | 111 current identities with length estimates. 94 have direct width references. Explore routes, seasons, and depth evidence with the measurement definition attached. | [Lengths](almanac/lengths.html) · [Widths](almanac/widths.html) · [Seasons](almanac/seasons.html) · [Evidence query](almanac/query.html) |
+| **Eddies** | 136 research entries comprising 112 individual source records, 20 recurring regions and 4 families. The 468 evidence records cover size, duration, recurrence, structure and motion. | [Eddy measurements](almanac/eddies.html) · [Source register](research/eddy-measurement-register-v1.json) |
+| **Fronts and water columns** | Locate the Gulf Stream front on a dated map, inspect observed Antilles sections or compare modelled velocities across the Kuroshio Extension. | [Gulf Stream front](almanac/index.html#motion-map-section) · [Antilles](almanac/antilles-sections.html) · [Kuroshio Extension](almanac/kuroshio-extension-section.html) |
+| **Seafloor** | 5,358 approved records across 83 source terms. Every ID has a local relief map, two sections and source evidence. | [World map](almanac/seafloor-inventory.html?map=world#inventory-world) · [All 83 terms](almanac/README.md#seafloor-coverage-by-term) |
+| **Ocean geography and exchange** | Locate a water column in one of 56 Longhurst provinces. Compare gyres, water masses, gates and upwelling zones. Explore the evidence for exchange across 128 borders, including a 48-record gateway audit. | [Water column](column/) · [Exchange Observatory](exchange/) · [Gateway audit](research/seafloor-gazetteer-v1.md#gateway-audit) |
+| **Concepts and processes** | The field guide explains how to identify ocean objects. Its registry covers 116 terms across 13 types and links them through 112 relationships. | [Field guide](guides/) · [Object registry](research/ocean-object-classification.csv) · [Relationships](research/ocean-object-relations.csv) |
 
-## Research and development
+## Inside the seafloor collection
 
-- [Roadmap](ROADMAP.md) and [project history](HISTORY.md).
-- [Original project directory and development notes](research/PROJECT-NOTES.md).
-- [Methods](atlas/README.md), [source register](SOURCE-REGISTER.md), and [bibliography](REFERENCES.bib).
-- [Contributing and validation](CONTRIBUTING.md), including the [workbench acceptance replay](ACCEPTANCE.md).
-- [License](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md), and [citation](CITATION.cff).
+The [physical ocean coverage guide](research/README.md#physical-ocean-coverage) tracks the remaining evidence gaps for currents, eddies, water columns and gateways.
 
-OCEANIA was originally published as Ocean States of the World (OSW). Existing
-OSW data identifiers and OCEANLINES observation interfaces retain their names.
+The [27 December 2026 GEBCO snapshot](research/seafloor-gazetteer-v1.md#complete-inventory)
+counts each approved ID once. The examples below use exact source terms.
+Singular and plural terms such as `Seamount` and `Seamounts` have separate counts.
 
-<details>
-<summary>Earlier README sections</summary>
+| Look for | Selected GEBCO terms and record counts | What to inspect |
+|---|---|---|
+| Highs and chains | Seamount (1,546) · Hill (335) · Guyot (203) · Knoll (196) · Seamount Chain (16) | [Width and footprint of a local high](almanac/seafloor-inventory.html?feature=378&through=extremum&offset=500#local-terrain) |
+| Deep and incised terrain | Canyon (451) · Trough (146) · Trench (39) · Deep (23) | [Japan Trench floor and flanks](almanac/seafloor.html?trench=1463#trench-profile) |
+| Long features and broad regions | Ridge (400) · Basin (277) · Fracture Zone (157) · Abyssal Plain (52) | [Ridge sections](almanac/ridges.html) · [Basin depth distributions](almanac/basins.html) |
+| Shallow features | Bank (417) · Reef (73) · Shoal (22) · Shelf (18) | [Widths at a fixed depth](almanac/seafloor-inventory.html?feature=59&depth=100#local-terrain) |
+| Less common names | Tablemount (5) · Mud Volcano (3) · Pingos (3) · Sill (2) | [Name origins and survey credits](almanac/seafloor-inventory.html?coverage=other_terms&feature=3478#inventory-naming) |
 
-The full sections are preserved in the [original project directory](research/PROJECT-NOTES.md).
+**How much is measured?** All 5,358 records have a 48 × 48 km terrain window.
+Of these, **2,920** also have a feature-specific profile or distribution and
+**219** more have a supplementary mapped profile. The remaining **2,219**
+have local terrain only. The local tests resolve [widths on both axes for 2,634 records](almanac/seafloor-inventory.html?coverage=paired)
+and [closed footprints for 2,158](almanac/seafloor-inventory.html?coverage=closed).
+A nearby high or low can belong to a neighbouring feature.
 
-<a id="osw"></a>
-<a id="ocean-states-of-the-world"></a>
-<a id="enter-the-ocean-states"></a>
-<a id="three-map-families"></a>
-<a id="motion-before-zoning"></a>
-<a id="abyssal-heat-source-or-transport"></a>
-<a id="the-measurement-firewall"></a>
-<a id="continue-through-the-study"></a>
-<a id="review-organization"></a>
-<a id="reproduce-the-scale-ledger"></a>
-<a id="project-status"></a>
-<a id="atlas-milestones"></a>
-<a id="license"></a>
-<a id="atlantic-south-equatorial-undercurrent-reach--2026-10-03"></a>
-<a id="atlantic-north-equatorial-undercurrent-reach--2026-10-03"></a>
-<a id="2026-10-03-month-dated-historical-angular-section-widths"></a>
-<a id="2026-10-03-ligurian-coastal-studied-segment-and-parent-navigation"></a>
-<a id="2026-10-03-custom-global-atlas-navigation-and-state-evidence"></a>
-<a id="2026-10-03-east-adriatic-reference-corridor"></a>
-<a id="2026-10-03-closed-current-circuit-measurement-rule"></a>
-<a id="2026-10-03-black-sea-rim-closed-reference-circuit"></a>
-<a id="2026-10-03--east-greenland-coastal-studied-reach"></a>
-<a id="2026-10-03--atlas-family-and-system-navigation"></a>
-<a id="2026-10-03--norwegian-naming-and-branch-inventory"></a>
-<a id="2026-10-03--new-ireland-subsurface-regional-reach"></a>
-<a id="2026-10-03--new-guinea-undercurrent-reach-and-source-seasons"></a>
-<a id="2026-10-03--atlas-classifications-and-proposal-scope"></a>
-<a id="2026-10-03--pacific-necc-east-central-studied-reach"></a>
-<a id="2026-10-03--northern-tsuchiya-reach-and-neuc-distinction"></a>
-<a id="2026-10-03--southern-historical-mean-core-reach-and-branch-scope"></a>
-<a id="2026-10-03--dated-gulf-stream-system-views-in-the-custom-atlas"></a>
-<a id="2026-10-03---saved-sample-playback-inside-the-current-atlas"></a>
-<a id="2026-10-03---dated-diagnostic-state-to-atlas-navigation"></a>
-<a id="2026-10-03---antilles-local-section-provenance-recheck"></a>
-<a id="2026-10-03---guiana-naming-and-continuity-in-the-atlas"></a>
-<a id="2026-10-03---atlantic-necc-western-summer-reach-and-mean-section-widths"></a>
-<a id="2026-10-03---new-guinea-local-seasonal-direction"></a>
-<a id="2026-10-03---south-indian-eastern-convention-regional-reach"></a>
-<a id="2026-10-03---south-pacific-eastern-frontal-proxy-reach"></a>
-<a id="tasman-front-composite-and-continuity-scope--2026-10-03"></a>
-<a id="monsoon-current-sri-lanka-seasonal-reaches--2026-10-03"></a>
-<a id="indian-euc-dated-subsurface-band--2026-10-03"></a>
-<a id="dated-section-locator-on-the-custom-atlas--2026-10-03"></a>
-<a id="west-australian-historical-dimensions-and-source-access--2026-10-03"></a>
-<a id="indian-seuc-marchmay-reach-and-spatial-core-widths--2026-10-03"></a>
-<a id="indian-secc-winter-surface-reach--2026-10-03"></a>
-<a id="aleutian-region-identity-separation--2026-10-03"></a>
-<a id="proposed-current-navigation--2026-10-03"></a>
-<a id="mauritanian-seasonal-mean-width--2026-10-03"></a>
-<a id="atlas-and-seasonal-evidence-round-trips--2026-10-04"></a>
-<a id="atlantic-secc-reported-march-band--2026-10-04"></a>
-<a id="reported-month-section-geography--2026-10-04"></a>
-<a id="antilles-observed-section-acquisition--2026-10-04"></a>
-<a id="mapped-eddy-cards--2026-10-04"></a>
-<a id="persian-gulf-outflow-dimension-scope--2026-10-04"></a>
-<a id="shared-hydrographic-core-width-records--2026-10-04"></a>
-<a id="red-sea-outflow-reach-and-branch-scope--2026-10-04"></a>
-<a id="tsuchiya-general-angular-width-summaries--2026-10-04"></a>
-<a id="pacific-necc-monthly-section-diagnostic--2026-10-04"></a>
-<a id="pacific-necc-inline-monthly-atlas-profiles--2026-10-04"></a>
-<a id="search-every-atlas-identity"></a>
-<a id="labrador-regional-width-summary--2026-10-04"></a>
-<a id="north-brazilguyana-oblique-mean-section-widths--2026-10-04"></a>
-<a id="published-widths-inside-current-atlas-cards--2026-10-04"></a>
-<a id="east-australian-typical-width-summary--2026-10-04"></a>
-<a id="leeuwin-monthly-climatological-fitted-widths--2026-10-04"></a>
-<a id="leeuwin-historical-monthly-chart-2026-10-04"></a>
-<a id="kuroshio-regional-seasonal-widths-2026-10-04"></a>
-<a id="kuroshio-four-season-width-profiles-2026-10-04"></a>
-<a id="rust-query-workspace-local-first-implementation"></a>
-<a id="rustwasm-mainline-coverage-2026-10-07"></a>
+Use [shared-depth review](almanac/seafloor-inventory.html?coverage=shared_cell) to compare 23 cells shared by 46 named records. Open a section through the marked sample, read its GEBCO source type, or export the terrain grid and check which cells form a closed footprint. The [seafloor evidence guide](research/seafloor-gazetteer-v1.md#source-support-at-measured-highs-and-lows) explains survey support and why a local contour can differ from the mapped extent of a named feature.
 
-</details>
+Explore [4,084 name origins](almanac/seafloor-inventory.html?field=origin),
+download [3,546 reported quantities from 1,852 records](almanac/seafloor-inventory.html?coverage=sizes)
+or [check how depth, relief, area and volume are measured](research/seafloor-gazetteer-v1.md#local-terrain).
+The [four regional trench additions](research/seafloor-gazetteer-v1.md#regional-trench-additions)
+sit outside the approved count.
+
+## Find your way around
+
+| To find | Start here |
+|---|---|
+| Ocean features, processes, and classification | [Read the field guide](guides/) · [Classification](guides/CLASSIFICATION.md) |
+| Maps, named features and measurements | [Ocean motion almanac](almanac/) · [Seafloor inventory](almanac/seafloor-inventory.html) · [Inventory data](almanac/seafloor-inventory.json) |
+| Scientific claims, measurements, and data | [Research and evidence](research/README.md) · [Open the research note](research/) · [Check every source](SOURCE-REGISTER.md) |
+| Python, Rust, and browser code | [Code map](analysis/) · [Contributing and validation](CONTRIBUTING.md) · [Workbench acceptance replay](ACCEPTANCE.md) |
+| Design and measurement protocols | [Plans and roadmap](plans/) |
+| Past releases and decisions | [Read the project history](docs/history/) · [Release documentation](docs/releases/) |
+
+Temperature, heat content, anomaly, and transport are different measurements.
+The evidence pages identify the depth, time interval, and source behind each claim.
+
+OCEANIA is a working atlas preview. Check the source, date and scope on each view.
+[About this build](about.html#status) · [Earlier project notes](research/PROJECT-NOTES.md) · [Citation](CITATION.cff)
+
+## License
+
+The project uses the [MIT License](LICENSE). Scientific data and derived layers
+have their own terms. See the [third-party notices](THIRD-PARTY-NOTICES.md).

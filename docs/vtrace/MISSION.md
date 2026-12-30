@@ -138,13 +138,13 @@ each mission criterion.
 
 ## Source links
 
-- [Central roadmap](../../ROADMAP.md)
-- [Project history](../../HISTORY.md)
-- [Motion and heat-delivery study](../../MOTION.md)
-- [Ocean-object classification](../../CLASSIFICATION.md)
+- [Central roadmap](../../plans/ROADMAP.md)
+- [Project history](../history/HISTORY.md)
+- [Motion and heat-delivery study](../../research/studies/MOTION.md)
+- [Ocean-object classification](../../guides/CLASSIFICATION.md)
 - [Atlas method](../../atlas/README.md)
 - [Source register](../../SOURCE-REGISTER.md)
-- [Preview status](../../PREVIEW-STATUS.md)
-- [Publication checklist](../../PUBLICATION-CHECKLIST.md)
+- [Preview status](../history/PREVIEW-STATUS.md)
+- [Publication checklist](../releases/PUBLICATION-CHECKLIST.md)
 - [Native review roles](../../.roles/ROLE.md)
 - [Initial pitfall register](../../design/pitfalls/README.md)

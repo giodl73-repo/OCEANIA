@@ -18,6 +18,28 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'research/ocean-motion-dashboard.json'
 
 
+def build_province_boundaries(ground):
+    """Export the same 56 editorial province outlines as a transparent display layer."""
+    provinces = next(element for element in ground if element.get('class') == 'province-field')
+    mask_id = provinces.attrib['mask'].removeprefix('url(#').removesuffix(')')
+    mask = next(element for element in ground.iter() if element.get('id') == mask_id)
+    overlay = ET.Element(ground.tag, {'viewBox': ground.attrib['viewBox']})
+    ET.SubElement(overlay, 'title').text = 'OSW editorial province boundaries'
+    definitions = ET.SubElement(overlay, 'defs')
+    definitions.append(mask)
+    outlines = ET.SubElement(overlay, 'g', {
+        'mask': provinces.attrib['mask'], 'fill': 'none',
+        'stroke': '#f3ebc9', 'stroke-width': '1.4', 'stroke-linejoin': 'round',
+    })
+    for province in provinces:
+        if province.get('data-code'):
+            path = next(element for element in province if element.tag.endswith('}path'))
+            ET.SubElement(outlines, 'path', {'d': path.attrib['d']})
+    (ROOT / 'figures/osw-ocean-province-boundaries.svg').write_text(
+        ET.tostring(overlay, encoding='unicode') + '\n', encoding='utf-8',
+    )
+
+
 def build_ground():
     """Reuse the atlas coastline and its equirectangular projection."""
     atlas = ET.parse(ROOT / 'figures/osw-province-atlas-interactive.svg').getroot()
@@ -39,6 +61,7 @@ def build_ground():
     ET.SubElement(svg, 'path', {'d': land.get('d'), 'fill': '#33515b', 'stroke': '#56737a', 'stroke-width': '1', 'fill-rule': 'evenodd'})
     svg.append(next(e for e in atlas if e.get('class') == 'province-labels'))
     (ROOT / 'figures/ocean-motion-dashboard-ground.svg').write_text(ET.tostring(svg, encoding='unicode') + '\n', encoding='utf-8')
+    build_province_boundaries(svg)
     closeup = ET.Element('{http://www.w3.org/2000/svg}svg', {'viewBox': '60 90 1480 740'})
     ET.SubElement(closeup, 'title').text = 'OSW coastline context for dated section closeups'
     ET.SubElement(closeup, 'desc').text = 'Same coarse atlas coastline and projection; state labels and graticules omitted for local section readability.'

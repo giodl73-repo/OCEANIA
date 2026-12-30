@@ -206,8 +206,8 @@ stratification, forcing, and observables.
 
 ## Next
 
-[Sea Ice, Polynya, and Ocean Cavities](../CLASSIFICATION.md#next-research-layers)
+[Sea Ice, Polynya, and Ocean Cavities](CLASSIFICATION.md#next-research-layers)
 will distinguish material phase, cover fraction, openings, and liquid rooms
 beneath floating ice.
 
-[Field Guide index](README.md) · [Waves, Tides, and Oscillations](09-WAVES-TIDES-AND-OSCILLATIONS.md) · [Classification](../CLASSIFICATION.md)
+[Field Guide index](README.md) · [Waves, Tides, and Oscillations](09-WAVES-TIDES-AND-OSCILLATIONS.md) · [Classification](CLASSIFICATION.md)

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare GEBCO depth, width, relief, and slope along mapped seafloor features including ridges, valleys, rises, and seamount groups.">
+  <title>Ridges · Ocean States of the World</title>
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="seafloor.css">
+  <script src="line-survey.js" defer></script>
+</head>
+<body>
+  <a class="skip" id="ridge-skip" href="#main">Skip to the ridge atlas</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas"><a href="seafloor.html">Seafloor profiles</a><a href="seafloor-inventory.html">Full inventory</a><a id="ridge-area-atlas" href="basins.html?type=plateau" hidden>Plateau top maps</a><a id="ridge-method" href="../research/seafloor-gazetteer-v1.md#ridges">Sources and method</a></nav>
+  </header>
+  <main id="main" class="seafloor ridge-page">
+    <h1 id="ridge-page-title">Ridges</h1>
+    <p class="lead" id="ridge-lead">Follow a gazetteer ridge line and compare crest depth, width, and relief from one cross-section to the next.</p>
+    <p id="ridge-status" role="status">Loading ridge measurements…</p>
+    <div id="ridge-atlas" hidden>
+      <section class="map-panel" aria-labelledby="ridge-name">
+        <div class="inventory-controls">
+          <label for="ridge-search">Name or GEBCO ID<input id="ridge-search" type="search" autocomplete="off"></label>
+          <div><label for="ridge-coverage">Survey coverage</label><select id="ridge-coverage">
+            <option value="all">All ridges</option><option value="surveyed">With mapped sections</option>
+            <option value="supported">With a supported crest</option><option value="limited">No supported crest in survey</option>
+            <option value="gazetteer">Gazetteer record</option>
+          </select></div>
+          <div><label id="ridge-selector-label" for="ridge-select">Ridge</label><select id="ridge-select"></select></div>
+        </div>
+        <p id="ridge-matches" role="status"></p>
+        <div id="ridge-record" hidden>
+          <h2 id="ridge-name"></h2>
+          <dl id="ridge-facts" class="profile-metrics"></dl>
+          <p id="ridge-limit" class="profile-note" hidden></p>
+          <p class="catalog-record-links"><a id="ridge-gazetteer">Gazetteer record</a><a id="ridge-inventory">Local terrain map, sections and dimensions</a><a id="ridge-outline-survey" hidden>Open depth map for the outline</a><a id="ridge-link">Link to this ridge</a></p>
+        </div>
+      </section>
+      <section id="ridge-survey" class="map-panel" aria-labelledby="ridge-survey-title" hidden>
+        <h2 id="ridge-survey-title">Along the ridge</h2>
+        <div class="ridge-plots">
+          <figure>
+            <label for="ridge-map-extent">Map extent</label><select id="ridge-map-extent">
+              <option value="ridge">Whole ridge</option><option value="section">Selected section</option>
+            </select>
+            <svg id="ridge-map" class="ridge-map" role="img" aria-label="Mapped ridge and survey stations" viewBox="-180 -90 360 180"></svg>
+            <figcaption id="ridge-map-caption">The teal line is the gazetteer reference. Dots mark sampled locations. Gold marks the selected cut and any supported crest.</figcaption>
+          </figure>
+          <figure>
+            <label for="ridge-metric">Measurement</label><select id="ridge-metric">
+              <option value="depth">Crest depth</option><option value="relief">Local relief</option>
+              <option value="width250">Width 250 m below crest</option><option value="width500">Width 500 m below crest</option>
+            </select>
+            <svg id="ridge-along" class="ridge-chart" role="img" aria-label="Measurement by distance along the mapped line" viewBox="0 0 600 264"></svg>
+            <figcaption id="ridge-along-caption">Distances follow the mapped line. Gaps mark unsupported measurements or separate line parts.</figcaption>
+          </figure>
+        </div>
+        <label for="ridge-station">Cross-section</label><select id="ridge-station"></select>
+        <p id="ridge-section-status" class="profile-note" role="status"></p>
+        <dl id="ridge-stats" class="profile-metrics"></dl>
+        <figure>
+          <svg id="ridge-cross" class="ridge-chart" role="img" aria-label="Depth along the selected cross-section" viewBox="0 0 600 264"></svg>
+          <figcaption id="ridge-cross-caption">Zero marks the mapped line. Shading marks the crest-search corridor. The vertical scale is enlarged.</figcaption>
+        </figure>
+        <details id="ridge-highs" hidden>
+          <summary>Browse the resolved highs on this section</summary>
+          <div class="ridge-table-wrap"><table class="trench-table">
+            <thead><tr><th scope="col">Offset from line</th><th scope="col">Depth</th><th scope="col">Local relief</th><th id="ridge-high-width-0" scope="col">Width below high</th><th id="ridge-high-width-1" scope="col">Width below high</th><th scope="col">GEBCO source code</th></tr></thead>
+            <tbody id="ridge-high-rows"></tbody>
+          </table></div>
+        </details>
+        <p class="catalog-record-links"><a id="ridge-section-csv">Download selected cut (CSV)</a><a id="ridge-survey-csv">Download all stations for this ridge (CSV)</a><a id="ridge-group-floor-csv" hidden>Download all resolved floors (CSV)</a></p>
+        <details>
+          <summary id="ridge-table-label">Browse the along-ridge measurements</summary>
+          <div class="ridge-table-wrap"><table class="trench-table">
+            <thead><tr id="ridge-table-head"><th scope="col">Part</th><th scope="col">Distance along line</th><th scope="col">Crest depth</th><th scope="col">Local relief</th><th scope="col">Width at 250 m</th><th scope="col">Width at 500 m</th><th scope="col">Coverage</th></tr></thead>
+            <tbody id="ridge-rows"></tbody>
+          </table></div>
+        </details>
+      </section>
+      <p><a id="ridge-download" href="ridge-data.json" download>Download ridge measurements and source receipt (JSON)</a></p>
+    </div>
+  </main>
+</body>
+</html>

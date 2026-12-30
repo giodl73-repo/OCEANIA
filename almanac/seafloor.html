@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore named seafloor features with source-linked bathymetric sections, widths, depths, relief, and maps.">
+  <title>Seafloor · Ocean States of the World</title>
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="seafloor.css">
+  <script src="seafloor.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the seafloor</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas"><a href="../atlas/">Ocean atlas</a><a href="atlas.html">Currents and eddies</a><a href="../research/seafloor-gazetteer-v1.md">Sources and method</a></nav>
+  </header>
+  <main id="main" class="seafloor">
+    <h1>Seafloor</h1>
+    <p id="seafloor-lead" class="lead">Find a trench, follow its section across the seabed, and see how its width changes with depth.</p>
+    <p id="gazetteer-status" role="status">Loading the GEBCO gazetteer snapshot…</p>
+    <div id="seafloor-content" hidden>
+      <nav class="seafloor-catalogs" aria-label="Seafloor catalogs">
+        <a href="seafloor-inventory.html">Full inventory</a><a id="catalog-trenches" href="seafloor.html">Trenches</a><a id="catalog-troughs" href="?type=trough">Troughs</a><a id="catalog-deeps" href="?type=deep">Deeps</a><a id="catalog-canyons" href="?type=canyon">Canyons</a><a href="ridges.html?type=canyons">Canyon groups</a><a href="ridges.html?type=sea-channel">Sea channels</a><a href="ridges.html?type=channel">Channels</a><a id="catalog-seamounts" href="?type=seamount">Seamounts</a><a href="ridges.html?type=seamounts">Seamount groups</a><a href="ridges.html?type=seamount-chain">Seamount chains</a><a href="basins.html?type=seamount-province">Seamount provinces</a><a id="catalog-hills" href="?type=hill">Hills</a><a href="ridges.html?type=hills">Hill groups</a><a id="catalog-guyots" href="?type=guyot">Guyots</a><a href="basins.html?type=guyots">Guyot groups</a><a id="catalog-knolls" href="?type=knoll">Knolls</a><a id="catalog-peaks" href="?type=peak">Peaks</a><a href="ridges.html?type=knolls">Knoll groups</a><a href="ridges.html">Ridges</a><a href="ridges.html?type=ridges">Ridge groups</a><a href="basins.html">Basins</a><a href="ridges.html?type=abyssal-plain">Abyssal plains</a><a href="basins.html?type=plain">Plains</a><a href="ridges.html?type=fan">Submarine fans</a><a href="ridges.html?type=hole">Submarine holes</a><a href="basins.html?type=caldera">Calderas</a><a href="ridges.html?type=gap">Seafloor gaps</a><a href="ridges.html?type=passage">Passages</a><a href="basins.html?type=saddle">Saddles</a><a href="ridges.html?type=fracture-zone">Fracture zones</a><a href="basins.html?type=bank">Banks</a><a href="ridges.html?type=banks">Bank groups</a><a href="ridges.html?type=reef">Reefs</a><a href="ridges.html?type=reefs">Reef groups</a><a href="basins.html?type=shoal">Shoals</a><a href="ridges.html?type=valley">Valleys</a><a href="ridges.html?type=valleys">Valley groups</a><a href="ridges.html?type=rift">Rifts</a><a href="ridges.html?type=escarpment">Escarpments</a><a href="ridges.html?type=spur">Spurs</a><a href="ridges.html?type=levee">Levees</a><a href="ridges.html?type=rise">Rises</a><a href="ridges.html?type=plateau">Plateaus</a><a href="ridges.html?type=shelf">Shelves</a><a href="ridges.html?type=slope">Slopes</a><a href="ridges.html?type=terrace">Terraces</a>
+      </nav>
+      <nav class="seafloor-links" aria-label="On this page">
+        <a id="catalog-map-link" href="#trench-map">Trench map</a><a id="catalog-profile-link" href="#trench-profile">Selected trench profile</a><a id="catalog-compare-link" href="#compare-trenches">Compare trenches</a><a href="#feature-types">All feature types</a>
+      </nav>
+      <section id="trench-map" class="map-panel" aria-labelledby="map-title">
+        <div class="seafloor-controls">
+          <h2 id="map-title">Trenches</h2>
+          <div class="catalog-controls">
+            <label id="catalog-search-label" for="catalog-search" hidden>Filter by name or ID<input type="search" id="catalog-search" autocomplete="off"></label>
+            <label id="catalog-coverage-label" for="catalog-coverage" hidden>Profile coverage<select id="catalog-coverage"><option value="all">All records</option><option value="profiled">With a profile</option><option value="mapped">Profiles with mapped geometry</option><option value="locator">Locator-based profiles</option><option value="width-250">With a width 250 m above floor</option><option value="gazetteer">Without a feature-specific profile</option></select></label>
+            <label for="trench-select"><span id="catalog-select-label">Select a trench</span><select id="trench-select"></select></label>
+          </div>
+        </div>
+        <p id="catalog-matches" class="profile-note" role="status" hidden></p>
+        <div class="trench-layout">
+          <figure class="trench-world">
+            <svg id="trench-world" viewBox="0 0 360 180" aria-labelledby="trench-world-title" role="group">
+              <title id="trench-world-title">World relief with named trench locators and available GEBCO geometry</title>
+              <image href="../figures/osw-ocean-relief-gebco-2026.webp" width="360" height="180" aria-hidden="true"/>
+              <g id="trench-marks"></g>
+            </svg>
+            <figcaption>Dots locate named features. Lines and outlines show their sourced geometry. Longitude–latitude projection. <a href="https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid">GEBCO 2026 relief</a>.</figcaption>
+          </figure>
+          <section id="catalog-detail" class="trench-detail" aria-labelledby="trench-name">
+            <h3 id="trench-name"></h3>
+            <p id="trench-support"></p>
+            <dl id="trench-metrics"></dl>
+            <p id="profile-availability"><a id="trench-profile-link" href="#trench-profile">Explore this profile</a><span id="profile-pending" hidden>Gazetteer record available. Bathymetric profile pending.</span></p>
+            <p class="catalog-record-links"><a id="trench-source">Gazetteer record</a><a id="trench-study">Published measurements</a><a id="catalog-inventory-record" hidden>Local terrain map, sections and dimensions</a><a id="trench-link">Link to this trench</a></p>
+          </section>
+        </div>
+        <details class="trench-inventory">
+          <summary id="catalog-summary">Browse the trench table</summary>
+          <p><a id="trench-summary-csv" download="osw-trench-summary.csv">Download the trench comparison (CSV)</a></p>
+          <table class="trench-table">
+            <thead><tr><th scope="col">Name</th><th scope="col" id="catalog-table-axis">Published axis length</th><th scope="col" id="catalog-table-depth">Deepest cell on cut</th><th scope="col" id="catalog-table-width">Width 250 m above floor</th></tr></thead>
+            <tbody id="trench-rows"></tbody>
+          </table>
+        </details>
+      </section>
+      <section id="trench-profile" class="map-panel" aria-labelledby="profile-title">
+        <span id="japan-profile" aria-hidden="true"></span>
+        <h2 id="profile-title"></h2>
+        <p id="profile-description" class="lead"></p>
+        <label id="profile-section-control" for="profile-section-select" hidden>Summit cut
+          <select id="profile-section-select"><option value="primary">Primary cut</option><option value="orthogonal">Perpendicular cut</option></select>
+        </label>
+        <dl id="profile-metrics" class="profile-metrics"></dl>
+        <p id="profile-limit" class="profile-note" hidden></p>
+        <div class="trench-layout profile-layout">
+          <figure>
+            <svg id="profile-chart" viewBox="0 0 720 290" role="img" aria-labelledby="profile-chart-title profile-chart-description">
+              <title id="profile-chart-title">Seabed depth along the selected cut</title>
+              <desc id="profile-chart-description">Depth increases down the vertical axis. Use the station selector for the same data in text.</desc>
+              <g id="profile-chart-content"></g>
+            </svg>
+            <figcaption id="profile-chart-caption">Distance starts at endpoint A. The vertical scale is enlarged. Depth is derived from GEBCO elevation.</figcaption>
+          </figure>
+          <div class="profile-control">
+            <svg id="profile-map" role="img" aria-labelledby="profile-map-title" aria-describedby="profile-map-note">
+              <title id="profile-map-title">Regional relief, the section endpoints, and the selected station</title>
+              <g id="profile-map-content"></g>
+            </svg>
+            <p id="profile-map-note" class="profile-note" hidden></p>
+            <label for="profile-station">Profile station <input id="profile-station" type="range" min="0" value="0" step="1"></label>
+            <output id="profile-sample" for="profile-station" aria-live="polite"></output>
+            <p><a id="profile-link">Link to this sample</a></p>
+            <p><a id="profile-csv" download>Download profile stations (CSV)</a><br><a id="profile-data" download>Download the data and source receipt</a></p>
+          </div>
+        </div>
+        <section id="summit-shape" class="summit-shape" aria-labelledby="summit-shape-title" hidden>
+          <h3 id="summit-shape-title">Shape 500 m below the summit</h3>
+          <dl id="summit-shape-metrics" class="profile-metrics"></dl>
+          <p id="summit-shape-note" class="profile-note"></p>
+        </section>
+        <details id="summit-grid-reference" hidden>
+          <summary>Compare the summit cell with the finer GMRT grid</summary>
+          <dl id="summit-grid-metrics" class="profile-metrics"></dl>
+          <p id="summit-grid-note" class="profile-note"></p>
+          <p><a id="summit-grid-source">Global Multi-Resolution Topography Synthesis (CC BY 4.0)</a></p>
+        </details>
+        <details id="expedition-reference" hidden>
+          <summary>Compare with the expedition’s site measurements</summary>
+          <p>The expedition measured across the flat local basin floor to the first abrupt change in slope. The grid widths above use depth thresholds across the regional cut.</p>
+          <div id="expedition-metrics"></div>
+          <p><a id="expedition-source">IODP Expedition 386, Basin S2 hydroacoustic site survey</a></p>
+        </details>
+      </section>
+      <section id="compare-trenches" class="map-panel" aria-labelledby="compare-title">
+        <h2 id="compare-title">Compare trenches</h2>
+        <div class="compare-controls">
+          <label for="compare-first"><span id="compare-first-label">First trench</span><select id="compare-first"></select></label>
+          <label for="compare-second"><span id="compare-second-label">Second trench</span><select id="compare-second"></select></label>
+          <label for="compare-scale">Vertical reference<select id="compare-scale"><option value="floor">Height above local floor</option><option value="depth">Depth below sea level</option></select></label>
+        </div>
+        <div class="compare-layout">
+          <figure class="compare-figure">
+            <ul id="compare-legend" class="compare-legend" aria-label="Profile line styles"></ul>
+            <svg id="compare-chart" viewBox="0 0 740 310" role="img" aria-labelledby="compare-chart-title compare-chart-desc">
+              <title id="compare-chart-title">Overlaid trench profiles</title>
+              <desc id="compare-chart-desc">Comparison of two local seafloor sections.</desc>
+              <g id="compare-chart-content"></g>
+            </svg>
+            <figcaption id="compare-caption"></figcaption>
+            <div class="compare-station">
+              <label for="compare-offset"><span id="compare-offset-label">Sample both cuts at the same distance from their floors</span><input id="compare-offset" type="range" step="1" value="0"></label>
+              <output id="compare-readout" for="compare-offset" aria-live="polite"></output>
+            </div>
+          </figure>
+          <table class="trench-table comparison-table" aria-label="Measurements for the selected trenches">
+            <thead id="compare-head"></thead>
+            <tbody id="compare-metrics"></tbody>
+          </table>
+        </div>
+        <p><a id="compare-link" href="#compare-trenches">Link to this comparison</a> · <a href="../research/seafloor-gazetteer-v1.md#comparing-two-sections">Comparison method</a></p>
+      </section>
+      <section id="feature-types" class="map-panel" aria-labelledby="types-title">
+        <h2 id="types-title">All feature types</h2>
+        <p>Counts use the gazetteer’s exact terms, including separate entries for singular, plural, and legacy forms.</p>
+        <ul id="featured-types" class="feature-types" aria-label="Most common feature types"></ul>
+        <details><summary>Show the complete type count</summary><ul id="all-types" class="feature-types" aria-label="Complete list of feature types"></ul></details>
+      </section>
+    </div>
+  </main>
+  <footer>IHO-IOC GEBCO Gazetteer of Undersea Feature Names, <a href="https://www.gebco.net/data-products/undersea-feature-names">www.gebco.net</a>. Working atlas.</footer>
+</body>
+</html>

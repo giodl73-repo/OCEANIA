@@ -1,0 +1,32 @@
+{
+  "schema": "osw.regional-trench-additions.v1",
+  "name_authority": "PHIVOLCS via JICA",
+  "source_url": "https://openjicareport.jica.go.jp/pdf/12260477_02.pdf#page=99",
+  "source_figure": "Figure 8.5-1, Major Trenches and Faults in the Philippines",
+  "locator_method": "Approximate section-search locators read from the latitude–longitude graticule in Figure 8.5-1 and rounded to the nearest tenth of a degree. The GEBCO bathymetry selects the local section. The map symbols do not supply mapped line geometry or axis lengths.",
+  "features": [
+    {
+      "id": "ph-manila",
+      "name": "Manila Trench",
+      "locator": [119.1, 16.3],
+      "study_url": "https://www.sciencedirect.com/science/article/pii/0011747167900630"
+    },
+    {
+      "id": "ph-negros",
+      "name": "Negros Trench",
+      "locator": [121.8, 10.2],
+      "study_url": "https://doi.org/10.3389/feart.2023.1054825"
+    },
+    {
+      "id": "ph-sulu",
+      "name": "Sulu Trench",
+      "locator": [120.9, 7.4],
+      "study_url": "https://doi.org/10.3389/feart.2023.1054825"
+    },
+    {
+      "id": "ph-cotabato",
+      "name": "Cotabato Trench",
+      "locator": [123.7, 6.0]
+    }
+  ]
+}

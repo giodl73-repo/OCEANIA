@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore local relief maps, cross-sections, mapped dimensions and source evidence for all 5,358 approved GEBCO seafloor records.">
+  <title>Seafloor inventory · Ocean States of the World</title>
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="seafloor.css">
+  <link rel="stylesheet" href="seafloor-terrain.css">
+  <script src="seafloor-locations.js" defer></script>
+  <script src="seafloor-terrain.js" defer></script>
+  <script src="seafloor-inventory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the inventory</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas"><a href="seafloor.html">Seafloor profiles</a><a href="../atlas/">Ocean atlas</a><a href="../research/seafloor-gazetteer-v1.md#complete-inventory">Sources and method</a></nav>
+  </header>
+  <main id="main" class="seafloor">
+    <h1>Seafloor inventory</h1>
+    <p class="lead">Find a name, trace its origin and explore 48 km of seabed in two directions. Follow nearby names or compare the local terrain with a mapped feature.</p>
+    <p id="inventory-status" role="status">Loading the pinned GEBCO inventory…</p>
+    <div id="inventory" hidden>
+      <section class="map-panel" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Find a named feature</h2>
+        <div class="inventory-controls">
+          <label for="inventory-search"><span id="inventory-query-label">Name or GEBCO ID</span><input type="search" id="inventory-search" autocomplete="off"></label>
+          <label for="inventory-field">Search in<select id="inventory-field">
+            <option value="">Name or ID</option>
+            <option value="origin">Origin of name</option>
+            <option value="discoverer">Discoverer</option>
+            <option value="proposer">Proposer</option>
+            <option value="discovery_year">Discovery year</option>
+            <option value="proposal_year">Proposal year</option>
+            <option value="meetings">Associated meetings</option>
+            <option value="notes">Gazetteer notes</option>
+          </select></label>
+          <label for="inventory-type">Feature type<select id="inventory-type"><option value="">All feature types</option></select></label>
+          <label for="inventory-coverage">Survey coverage<select id="inventory-coverage">
+            <option value="">All local terrain maps</option>
+            <optgroup label="Most detailed survey">
+              <option value="specialist">Feature-specific profile</option>
+              <option value="mapped">Supplementary mapped profile</option>
+              <option value="local">Local terrain only</option>
+            </optgroup>
+            <optgroup label="Local measurements">
+              <option value="high">Local high with four flanks</option>
+              <option value="low">Local low with four flanks</option>
+              <option value="paired">Width on both axes</option>
+              <option value="closed">Closed local footprint</option>
+              <option value="shallow">Width at a fixed depth</option>
+              <option value="direct">All local cells from direct sources</option>
+              <option value="indirect">No direct-source cells</option>
+              <option value="bed">Antarctic bed elevation</option>
+            </optgroup>
+            <optgroup label="Coverage checks">
+              <option value="seamount_review">Seamounts ready for summit review</option>
+              <option value="bank_review">Banks with a footprint or paired widths</option>
+              <option value="basin_review">Basins with a measured local low</option>
+              <option value="basin_wider">Basins measured in the wider search</option>
+              <option value="highs_wider">Guyots and knolls measured in the wider search</option>
+              <option value="seamount_hill_wider">Seamounts and hills measured in the wider search</option>
+              <option value="wider_measured">All features measured in the wider search</option>
+              <option value="wider_unresolved">Features unresolved after the wider search</option>
+              <option value="shared_cell">Measured high or low shares a grid cell</option>
+              <option value="local_closed">Local only · closed footprint</option>
+              <option value="local_relief">Local only · relief without closed footprint</option>
+              <option value="local_context">Local only · terrain context</option>
+              <option value="geometry">Mapped length or area</option>
+              <option value="profile_coverage_gap">Feature-specific limit</option>
+              <option value="mapped_limit">Mapped survey limit</option>
+              <option value="dry">No depth at locator</option>
+              <option value="locator_processed">Original locator inventory</option>
+              <option value="other_terms">Outside specialist catalogs</option>
+            </optgroup>
+            <optgroup label="Gazetteer measurements">
+              <option value="sizes">Reported dimensions</option>
+              <option value="axes">Two reported axes</option>
+              <option value="range">Size given as a range</option>
+              <option value="unit">Unresolved source units</option>
+              <option value="depth_check">Check reported depth or relief</option>
+            </optgroup>
+          </select></label>
+        </div>
+        <div class="inventory-find"><p id="inventory-matches" role="status"></p>
+          <a href="#inventory-types">Coverage by type</a><a href="?coverage=other_terms">51 names across 31 other terms</a><a href="basins.html?type=seafloor-mapped">Outline surveys</a><a href="ridges.html?type=seafloor-mapped">Line surveys</a>
+        </div>
+        <p id="inventory-problem" role="status" hidden></p>
+        <details id="inventory-world">
+          <summary>Map matching names</summary>
+          <div class="location-tools">
+            <label>Map extent<select id="location-extent">
+              <option value="world">World</option>
+              <option value="region">Region · 90° wide</option>
+              <option value="near">Nearby · 30° wide</option>
+            </select></label>
+            <button type="button" id="location-prev">Previous name</button>
+            <button type="button" id="location-next">Next name</button>
+            <a href="#inventory-record-name" id="location-record">View selected record</a>
+          </div>
+          <figure>
+            <div class="location-frame">
+              <canvas width="1600" height="800" id="location-canvas" role="img" aria-label="Matching GEBCO locators"></canvas>
+              <span id="location-label" hidden></span>
+            </div>
+            <figcaption>
+              <div class="location-key">
+                <span><i class="terrain-swatch" style="background:#70f5dd"></i>Feature-specific</span>
+                <span><i class="terrain-swatch" style="background:#ffb9e6"></i>Supplementary mapped</span>
+                <span><i class="terrain-swatch" style="background:#fff5c9"></i>Local only</span>
+              </div>
+              <span id="location-readout" role="status"></span>
+              <span>Choose a dot or use the result list. Closer views centre on the selected name. Dots mark gazetteer locators on GEBCO 2026 relief.</span>
+            </figcaption>
+          </figure>
+          <label id="location-neighbours" hidden>Names near the chosen dot<select id="location-options"></select></label>
+        </details>
+        <div class="inventory-layout">
+          <div class="inventory-list">
+            <ul id="inventory-results" class="inventory-results" aria-label="Matching records"></ul>
+            <nav id="inventory-pages" class="inventory-pages" aria-label="Inventory result pages" hidden>
+              <button id="inventory-previous" type="button">Previous</button><span id="inventory-page" aria-live="polite"></span><button id="inventory-next" type="button">Next</button>
+            </nav>
+          </div>
+          <section id="inventory-record" aria-labelledby="inventory-record-name" hidden>
+            <div class="inventory-heading">
+              <div><h3 id="inventory-record-name" tabindex="-1"></h3>
+                <p id="inventory-record-kind"></p>
+                <div id="inventory-shared-cell" hidden></div>
+                <p class="catalog-record-links"><a id="inventory-profile">Open atlas record</a><a id="inventory-mapped" hidden></a><a href="#inventory-naming">Name and discovery</a><a href="#inventory-nearby">Nearby names</a><a href="#inventory-evidence">Dimensions and grid</a><a id="inventory-gazetteer">GEBCO record</a></p>
+              </div>
+              <figure class="inventory-map">
+                <svg viewBox="0 0 360 180" role="img" aria-labelledby="inventory-map-title">
+                  <title id="inventory-map-title">World relief and gazetteer locator</title>
+                  <image href="../figures/osw-ocean-relief-gebco-2026.webp" width="360" height="180" aria-hidden="true"/>
+                  <circle id="inventory-pin" r="6"/>
+                </svg>
+              </figure>
+            </div>
+            <section id="local-terrain" aria-label="Local terrain">
+              <p id="terrain-status" role="status"></p>
+              <div id="terrain-view" hidden>
+                <div class="terrain-facts" id="terrain-facts"></div>
+                <div class="terrain-pair">
+                  <figure>
+                    <label>Map layer<select id="terrain-layer">
+                      <option value="relief">Shaded relief</option>
+                      <option value="depth">Elevation colours</option>
+                      <option value="slope">Slope over 1 km</option>
+                      <option value="source">GEBCO source codes</option>
+                    </select></label>
+                    <div class="terrain-square">
+                      <canvas id="terrain-raster" width="768" height="768" role="img" aria-label="Local relief"></canvas>
+                      <svg viewBox="0 0 480 480" id="terrain-map" aria-hidden="true"></svg>
+                    </div>
+                    <div id="terrain-legend"></div>
+                    <label id="terrain-traces-label" hidden><input type="checkbox" id="terrain-traces" checked> Show gazetteer geometry</label>
+                    <figcaption id="terrain-map-note"></figcaption>
+                  </figure>
+                  <div class="terrain-section">
+                    <div class="terrain-selectors">
+                      <label>Section<select id="terrain-axis">
+                        <option value="ew">West to east</option><option value="sn">South to north</option>
+                      </select></label>
+                      <label id="terrain-origin-label" hidden>Through<select id="terrain-origin">
+                        <option value="locator">Locator</option><option value="extremum">Local high</option>
+                      </select></label>
+                    </div>
+                    <figure>
+                      <svg id="terrain-chart" viewBox="0 0 448 265" role="img" aria-labelledby="terrain-chart-title"></svg>
+                      <figcaption id="terrain-section-note"></figcaption>
+                    </figure>
+                    <label for="terrain-station" class="terrain-cursor-label">Position on section</label>
+                    <input type="range" id="terrain-station" min="0" max="96" step="1" value="48">
+                    <output id="terrain-readout" for="terrain-station terrain-axis terrain-origin"></output>
+                    <label id="terrain-width-label" hidden><span id="terrain-width-title">Width reference</span><select id="terrain-width"></select></label>
+                    <div id="terrain-relief"></div>
+                  </div>
+                </div>
+                <p id="terrain-scope" class="profile-note"></p>
+                <details id="terrain-sources">
+                  <summary id="terrain-source-title">Grid sources</summary>
+                  <div id="terrain-source-list"></div>
+                  <p class="profile-note">Source codes identify the inputs to the grid. They do not quantify accuracy. <a href="https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid">GEBCO 2026 source definitions</a></p>
+                </details>
+                <div class="catalog-record-links"><a id="terrain-link">Link to this view</a><a id="terrain-csv" download>Download both sections (CSV)</a>
+                  <a id="terrain-grid-csv" download>Download terrain grid (CSV)</a>
+                  <a href="../research/seafloor-gazetteer-v1.md#local-terrain">Local method</a>
+                </div>
+              </div>
+            </section>
+            <section id="inventory-naming" aria-labelledby="inventory-naming-title">
+              <h4 id="inventory-naming-title">Name and discovery</h4>
+              <div id="inventory-name-evidence"></div>
+              <p id="inventory-name-source"></p>
+            </section>
+            <section id="inventory-nearby" aria-labelledby="inventory-nearby-title">
+              <h4 id="inventory-nearby-title">Nearby names</h4>
+              <p id="inventory-nearby-note"></p>
+              <ol id="inventory-nearest"></ol>
+              <p id="inventory-namesakes" hidden></p>
+            </section>
+            <h4 id="inventory-evidence">Gazetteer and grid evidence</h4>
+            <dl id="inventory-metrics"></dl>
+            <p id="inventory-limit" class="profile-note" hidden></p>
+            <a class="inventory-back" href="#inventory-title">Back to search</a>
+          </section>
+        </div>
+        <p class="catalog-record-links"><a href="seafloor-inventory.json" download>Download the inventory with source receipts (JSON)</a>
+          <a id="inventory-csv" download="osw-seafloor-inventory.csv">Download matching records (CSV)</a>
+          <a id="inventory-sizes-csv" download="osw-seafloor-reported-dimensions.csv">Download reported dimensions (CSV)</a>
+        </p>
+        <p class="profile-note">Names, credits and notes from the <a href="https://www.gebco.net/data-products/undersea-feature-names">IHO-IOC GEBCO Gazetteer of Undersea Feature Names, www.gebco.net</a>. <a href="../research/seafloor-gazetteer-v1.md#name-and-discovery">How to read the naming evidence</a></p>
+      </section>
+      <details class="map-panel" id="inventory-types">
+        <summary>Coverage by feature type</summary>
+        <p>Every record has a local map and two sections. Mapped sizes count records with a reference-line length or outline area. The last three columns count each ID once by the most detailed supported survey.</p>
+        <div class="inventory-table-wrap" tabindex="0" role="region" aria-label="Survey counts by GEBCO term">
+        <table class="trench-table">
+          <thead><tr><th scope="col">GEBCO term</th><th scope="col">Records</th><th scope="col">Mapped sizes</th><th scope="col">Feature-specific</th><th scope="col">Supplementary mapped</th><th scope="col">Local only</th></tr></thead>
+          <tbody id="inventory-type-rows"></tbody>
+        </table>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

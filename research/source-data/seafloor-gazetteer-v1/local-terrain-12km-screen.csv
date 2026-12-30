@@ -1,0 +1,456 @@
+gebco_id,name,term,search_radius_km,status,kind,depth_m,relief_m,locator_offset_km,cell_latitude_deg,cell_longitude_deg,tid,direct_source,reference_field,reported_depth_m,reported_depth_match,other_locators_in_cell,priority_for_attribution,any_paired_widths,contour_offset_m,closed_patch_area_km2,closed_patch_volume_km3,ew_contour_width_km,sn_contour_width_km
+9,Açor,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+16,Adare,Basin,12,resolved,low,2548,155.0,11.0,-70.99791667,175.30208333,11,True,max_depth_m,2200,False,,False,True,100,,,6.76,8.6
+17,Adelaide,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+25,Africana,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+32,Angria,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+37,Agulhas,Plateau,12,low_relief,,,,,,,,,,,,,,,,,,,
+56,Albatros,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+63,Alborán,Seachannel,12,resolved,low,1694,120.0,7.071,36.01041667,-3.36041667,17,True,max_depth_m,,False,,False,True,25,21.5,0.26,2.85,1.95
+66,Aleutian,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+76,Alger,Canyons,12,edge,,,,,,,,,,,,,,,,,,,
+81,Alice,Shoal,12,low_relief,,,,,,,,,,,,,,,,,,,
+82,Alice,Gap,12,edge,,,,,,,,,,,,,,,,,,,
+89,Almirante Leite,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+91,Alpha,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+106,Amazon,Cone,12,edge,,,,,,,,,,,,,,,,,,,
+110,Amery,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+113,Amirante,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+115,Amlia,Basin,12,resolved,low,1100,40.0,9.014,52.57708333,-173.04375,11,True,max_depth_m,,False,,False,True,100,,,,
+132,Andaman,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+147,Animal,Banks,12,resolved,high,30,111.0,10.012,17.56041667,-62.33958333,17,True,min_depth_m,,False,,False,True,25,114.25,0.445,4.02,6.03
+152,Annaba,Canyons,12,edge,,,,,,,,,,,,,,,,,,,
+158,Antares,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+160,Antigonia,Reef,12,resolved,high,57,245.0,6.519,-23.39375,168.07708333,11,True,min_depth_m,,False,,False,True,25,65.0,1.234,5.28,12.68
+171,Apulian,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+190,Argentina,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+219,Asquith,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+226,Atka,Basin,12,resolved,low,4780,59.0,10.548,51.28541667,-173.87291667,40,False,max_depth_m,,False,,False,True,100,,,,
+260,Baird,Seamount,12,resolved,high,2992,1978.0,9.849,16.16875,-162.36875,40,False,min_depth_m,,False,,False,True,500,34.75,8.753,6.39,6.6
+266,Bali,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+269,BANZARE,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+275,Barbados,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+283,Barren,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+287,Bassas de Pedro,Bank,12,resolved,high,3,138.0,10.966,13.07291667,72.34791667,40,False,min_depth_m,,False,,False,True,25,29.25,0.36,2.7,10.06
+289,Batavia,Rise,12,resolved,high,1672,51.0,11.236,-25.71875,100.40625,40,False,min_depth_m,,False,,False,True,100,,,,
+291,Batiza,Guyot,12,resolved,high,1603,170.0,7.517,20.00625,156.57291667,11,True,min_depth_m,,False,,False,True,100,68.0,2.979,8.75,5.34
+296,Beal,Knoll,12,edge,,,,,,,,,,,,,,,,,,,
+297,Bean,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+299,Beata,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+304,Behm,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+308,Bejaia,Canyons,12,edge,,,,,,,,,,,,,,,,,,,
+309,Belém,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+310,Belgica,Bank,12,resolved,high,35,40.0,10.595,78.77291667,-14.53125,41,False,min_depth_m,,False,,False,True,25,211.75,2.74,13.62,12.45
+330,Beryx,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+332,Beveridge,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+333,Bibiariki,Seamount,12,resolved,high,1700,1103.0,10.05,-17.56041667,-115.78958333,11,True,min_depth_m,,False,,False,True,500,60.0,15.233,8.15,5.91
+337,Bill Bailey's,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+344,Bizerte,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+353,Blake,Spur,12,edge,,,,,,,,,,,,,,,,,,,
+367,Bollons,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+369,Bonaparte,Seamount,12,resolved,high,36,1567.0,7.632,-15.63125,-6.93958333,40,False,min_depth_m,,False,,False,True,500,84.75,23.496,7.77,8.68
+382,Bounty,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+409,Brisbane,Guyot,12,resolved,high,1469,2004.0,8.515,-26.99375,155.08958333,11,True,min_depth_m,,False,,False,True,100,2.25,0.131,,
+417,Brown,Reef,12,resolved,high,1,59.0,2.915,10.68958333,117.23541667,40,False,min_depth_m,,False,,False,True,25,145.0,2.007,10.16,4.34
+439,Burdwood,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+441,Butakov,Guyot,12,resolved,high,1687,111.0,10.296,11.39791667,156.63958333,17,True,min_depth_m,1185,False,,False,True,100,,,5.78,13.52
+450,Caicos,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+452,Calabrian,Rise,12,resolved,high,3196,97.0,10.05,36.98958333,16.88958333,17,True,min_depth_m,,False,,False,True,100,,,,
+459,Camarón,Knoll,12,resolved,high,4713,799.0,11.011,23.23958333,-67.04791667,11,True,min_depth_m,,False,,False,True,100,5.25,0.482,4.79,0.86
+462,Campbell,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+463,Campbell,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+479,Cantor,Seamount,12,resolved,high,712,942.5,7.566,16.24791667,-109.35625,11,True,min_depth_m,,False,,False,True,500,59.5,13.454,3.41,12.32
+481,Cap Ferret,Valley,12,low_relief,,,,,,,,,,,,,,,,,,,
+485,Cape,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+486,Cape Johnson,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+497,Carbonara,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+510,Carnegie,Seamount,12,resolved,high,550,193.0,8.944,-0.32291667,-81.84791667,11,True,min_depth_m,,False,,False,False,500,,,,
+527,Catalina,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+535,Ceará,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+544,Cefalu,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+548,Central,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+553,Central Pacific,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+559,Chagos,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+565,Challenger,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+576,Charlotte,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+577,Chatham,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+588,Chile,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+591,Chile,Rise,12,low_relief,,,,,,,,,,,,,,,,,,,
+598,Choffat,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+622,Clerke,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+625,Clipperton,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+633,Cocos Keeling,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+635,Colbeck,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+637,Colombia,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+639,Colombie,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+655,Conrad,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+662,Coral,Bank,12,resolved,high,262,41.0,8.732,-51.92291667,71.38958333,41,False,min_depth_m,,False,,False,True,25,106.25,1.204,9.51,11.05
+675,Crary,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+687,Crough,Seamount,12,resolved,high,1,1738.0,11.045,-24.76041667,-121.63958333,40,False,min_depth_m,,False,,False,True,500,43.5,11.572,7.11,7.23
+688,Crozet,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+704,Dahra,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+709,Daiichi-Kinan,Seamount,12,resolved,high,1718,1661.0,10.062,30.38541667,136.34791667,11,True,min_depth_m,,False,,False,True,500,21.25,3.53,3.7,5.03
+732,Darwin,Hill,12,resolved,high,3478,366.0,9.014,-3.42708333,56.68125,11,True,min_depth_m,3550,True,3302,False,True,100,6.25,0.325,2.33,1.67
+740,Davis,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+741,Davis,Sill,12,edge,,,,,,,,,,,,,,,,,,,
+746,De Gerlache,Seamounts,12,resolved,high,4248,348.0,8.139,-64.95208333,-90.62708333,11,True,min_depth_m,,False,,False,True,500,,,,
+754,Defant,Bank,12,resolved,high,155,39.0,8.078,-76.90208333,-31.78541667,41,False,min_depth_m,200,True,,False,True,25,74.5,0.855,4.19,14.75
+755,Dehlinger,Seamount,12,resolved,high,3580,501.5,7.566,42.01041667,-137.22708333,40,False,min_depth_m,,False,,False,True,500,,,4.75,10.49
+759,Delan,Basin,12,resolved,low,205,31.0,9.487,30.72291667,-114.09375,40,False,max_depth_m,,False,,False,True,100,,,,
+779,Devils,Hole,12,resolved,low,243,154.0,10.012,56.54375,0.67291667,17,True,max_depth_m,,False,,False,True,25,4.0,0.056,,
+790,Diogo de Teive,Hills,12,edge,,,,,,,,,,,,,,,,,,,
+809,Dolphin,Seamount,12,resolved,high,1642,253.0,7.159,-39.39791667,165.39791667,11,True,min_depth_m,,False,,False,True,500,,,,
+812,Donizetti,Seamount,12,resolved,high,3054,933.0,7.778,32.28541667,-160.06041667,40,False,min_depth_m,,False,,False,True,500,73.25,13.442,10.84,5.95
+814,Dordrecht,Hole,12,resolved,low,6946,37.0,10.607,-33.59375,101.34791667,11,True,max_depth_m,,False,,False,True,25,55.25,2.34,1.44,9.14
+840,Earhart,Seamount,12,resolved,high,4633,70.5,11.236,-40.55208333,-158.36041667,40,False,min_depth_m,1968,False,,False,False,500,,,,
+844,East Caroline,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+845,East Cortes,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+855,East Thulean,Rise,12,low_relief,,,,,,,,,,,,,,,,,,,
+868,Egas Moniz,Hills,12,resolved,high,4326,233.0,7.517,39.51458333,-11.25625,11,True,min_depth_m,,False,,False,True,100,19.5,1.001,7.06,2.99
+872,Eickelberg,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+875,Eirik,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+877,Ekström,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+892,Embattle,Seamount,12,resolved,high,1277,662.0,10.308,10.66458333,-164.13125,11,True,min_depth_m,,False,,False,True,500,154.75,28.877,5.62,12.17
+896,Emerald,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+934,Essaouira,Promontory,12,low_relief,,,,,,,,,,,,,,,,,,,
+948,Exmouth,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+960,Fairway,Reef,12,resolved,high,29,64.5,9.925,-20.93125,161.68958333,40,False,min_depth_m,,False,,False,False,25,,,,
+966,Falkland,Plateau,12,low_relief,,,,,,,,,,,,,,,,,,,
+974,Farallón,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+980,Faroe-Shetland,Seachannel,12,low_relief,,,,,,,,,,,,,,,,,,,
+984,Fedorov,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+987,Felibres,Hills,12,resolved,high,2306,264.0,8.902,41.68125,6.15208333,17,True,min_depth_m,,False,,False,True,100,,,,
+988,Feni,Ridge,12,low_relief,,,,,,,,,,,,,,,,,,,
+1002,Filipe Folque,Spur,12,resolved,high,3099,382.0,9.487,39.23958333,-13.77291667,11,True,min_depth_m,,False,,False,True,100,26.0,1.482,6.23,4.55
+1004,Filippov,Seamount,12,resolved,high,411,1408.0,8.246,-32.91041667,2.56041667,40,False,min_depth_m,,False,,False,True,500,59.75,11.695,5.37,9.73
+1020,Flora,Reef,12,resolved,high,1,996.0,7.517,-16.76458333,147.75625,11,True,min_depth_m,,False,,False,True,25,26.5,0.455,6.24,4.06
+1033,Formigas,Hole,12,resolved,low,5387,91.0,7.81,36.89375,-23.89791667,11,True,max_depth_m,,False,,False,True,25,3.75,0.03,1.49,1.17
+1039,Four Ladies,Bank,12,resolved,high,115,39.0,9.124,-67.06875,77.79375,41,False,min_depth_m,,False,,False,True,25,36.0,0.382,4.92,8.67
+1056,Fryer,Guyot,12,resolved,high,1238,161.0,7.018,20.51875,148.13958333,11,True,min_depth_m,,False,,False,True,100,10.0,0.471,3.5,3.41
+1076,Galapagos,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1080,Galicia,Bank,12,resolved,high,592,185.0,8.732,42.66041667,-11.60625,40,False,min_depth_m,,False,,False,True,25,2.0,0.025,1.29,1.94
+1085,Gallieni,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1088,Gambia,Basin,12,resolved,low,5530,144.0,8.515,13.50625,-28.42291667,40,False,max_depth_m,,False,,False,True,100,50.25,1.703,8.49,7.97
+1092,Gangwon,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1110,Geelvinck,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1116,General Belgrano,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1123,George Bligh,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1124,Georges,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1125,Georgia,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1131,Germaine,Bank,12,resolved,high,3752,45.0,8.078,5.05625,-107.56458333,40,False,min_depth_m,,False,,False,True,25,99.0,1.388,7.75,7.44
+1137,Gibson,Seamount,12,resolved,high,2199,339.0,8.86,52.02291667,-148.54375,40,False,min_depth_m,,False,,False,True,500,,,,
+1138,Gifford,Guyot,12,resolved,high,268,31.0,8.746,-26.70625,159.33958333,11,True,min_depth_m,,False,,False,True,100,,,,
+1153,Goban,Spur,12,edge,,,,,,,,,,,,,,,,,,,
+1162,Gondor,Seamount,12,resolved,high,2028,444.0,11.011,54.32708333,-23.72708333,40,False,min_depth_m,,False,,False,True,500,,,,
+1167,Gorda,Valley,12,low_relief,,,,,,,,,,,,,,,,,,,
+1175,Goshirakawa,Guyot,12,resolved,high,2248,2601.0,8.5,32.63125,171.58541667,40,False,min_depth_m,,False,,False,True,100,4.0,0.201,2.37,2.23
+1176,Gotland,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1178,Govorov,Guyot,12,resolved,high,1645,113.5,7.906,17.79375,150.89375,40,False,min_depth_m,1301,False,,False,True,100,,,12.96,7.83
+1184,Gramberg,Guyot,12,resolved,high,565,732.0,8.382,13.91041667,157.51041667,40,False,min_depth_m,1200,False,,False,True,100,16.0,0.832,3.1,4.93
+1192,Great Bahama,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1202,Grenada,Basin,12,resolved,low,3037,51.0,11.402,13.47291667,-61.89791667,11,True,max_depth_m,,False,,False,True,100,,,,
+1209,Guardian,Seamount,12,resolved,high,1605,1614.0,8.5,9.61041667,-87.66875,11,True,min_depth_m,,False,,False,True,500,17.5,3.752,4.54,4.57
+1212,Guaymas,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1213,Gudauta,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+1224,Gulden Draak,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1243,Hall,Knoll,12,resolved,high,1279,73.0,9.341,84.52291667,-112.15625,41,False,min_depth_m,,False,,False,True,100,,,,
+1245,Halmahera,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1257,Harrie,Guyot,12,resolved,high,1201,232.0,9.014,5.58958333,172.36458333,40,False,min_depth_m,,False,,False,True,100,189.5,9.519,14.55,16.04
+1263,Haslam,Seamount,12,resolved,high,3218,80.0,8.5,-5.92708333,47.79375,40,False,min_depth_m,2903,True,,False,True,500,,,,
+1280,Healy,Seamount,12,resolved,high,1239,1636.0,7.81,78.62291667,-158.27291667,11,True,min_depth_m,940,False,,False,True,500,34.25,6.633,5.09,5.23
+1289,Heemskerck,Seamount,12,resolved,high,2407,1828.0,9.014,-36.25208333,159.60208333,11,True,min_depth_m,,False,,False,True,500,37.75,11.96,5.78,8.64
+1299,Henderson,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1308,Herodotus,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1310,Heron,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+1312,Hess,Rise,12,resolved,high,3351,185.0,9.849,36.58125,177.04375,40,False,min_depth_m,,False,,False,True,100,,,9.58,9.01
+1313,Hess,Tablemount,12,edge,,,,,,,,,,,,,,,,,,,
+1321,Hikurangi,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1332,Hirondelle II,Seamount,12,resolved,high,1962,341.0,7.159,36.43125,-12.87291667,11,True,min_depth_m,,False,,False,True,500,,,,
+1338,Hodges,Knoll,12,resolved,high,4718,337.0,11.18,12.37291667,-155.52291667,40,False,min_depth_m,,False,,False,True,100,10.0,0.388,3.73,3.75
+1353,Hooker,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1354,Hope,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1355,Horizon,Bank,12,resolved,high,56,797.0,9.014,-13.17291667,173.66458333,11,True,min_depth_m,,False,,False,True,25,,,,
+1359,Horizon,Tablemount,12,resolved,high,1679,129.0,10.512,19.57291667,-168.50625,11,True,min_depth_m,,False,,False,True,100,290.5,14.459,17.16,8.79
+1360,Horseshoe,Seamounts,12,resolved,high,3863,680.5,10.308,36.08541667,-13.04375,11,True,min_depth_m,,False,,False,True,500,25.75,5.421,6.25,4.81
+1363,Hotspur,Seamount,12,resolved,high,24,32.0,9.849,-17.91875,-36.03958333,70,False,min_depth_m,,False,,False,True,500,,,,
+1387,Ice Sphinx,Hole,12,edge,,,,,,,,,,,,,,,,,,,
+1401,Imperieuse,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+1412,Ingøydjupet,Hole,12,resolved,low,444,28.0,10.124,71.49375,22.73958333,17,True,max_depth_m,,False,,False,True,25,221.25,1.869,17.17,18.25
+1426,Irminger,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1432,Iselin,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+1436,Islas Orcadas,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1444,Izu-Ogasawara,Rise,12,resolved,high,5579,52.0,10.548,32.09375,143.48958333,11,True,min_depth_m,,False,,False,False,100,,,,
+1454,Jama,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+1457,Jan Mayen,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1460,Jane,Seamount,12,resolved,high,1157,560.0,8.246,8.91458333,-18.40625,40,False,min_depth_m,,False,,False,True,500,46.5,12.82,9.5,6.52
+1470,Jenluise,Bank,12,resolved,high,2297,64.0,8.382,-64.07291667,106.55208333,11,True,min_depth_m,,False,,False,True,25,,,3.12,1.49
+1475,JOIDES,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1478,João Pessoa,Plateau,12,resolved,high,1851,1145.0,8.559,-6.82291667,-33.42291667,11,True,min_depth_m,,False,,False,True,100,13.5,0.751,4.37,3.87
+1487,Jones,Seamount,12,resolved,high,1734,1282.0,10.404,52.36458333,-148.79375,40,False,min_depth_m,,False,,False,True,500,61.0,12.214,6.75,11.05
+1498,Jutland,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+1517,Kammu,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+1522,Kanaga,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1524,Kane,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1533,Kanrin,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+1543,Kashevarov,Bank,12,resolved,high,107,25.0,7.81,55.61458333,145.41875,40,False,min_depth_m,74,True,,False,True,25,,,10.0,13.32
+1552,Kefallinia,Valley,12,resolved,low,3431,124.0,10.124,38.18125,20.12708333,17,True,max_depth_m,,False,,False,True,100,,,18.12,5.34
+1560,Kene,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1569,Kern,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1572,Keto,Knoll,12,resolved,high,468,42.0,11.314,29.63958333,130.08125,11,True,min_depth_m,300,False,,False,False,100,,,,
+1580,Kikladhes,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1587,Kingman,Basin,12,resolved,low,5323,28.0,10.817,8.41875,-167.55625,11,True,max_depth_m,,False,,False,True,100,,,,
+1591,Kinmei,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+1627,Kohler,Seamount,12,resolved,high,1944,73.0,11.402,-53.03541667,64.99375,41,False,min_depth_m,,False,,False,True,500,,,,
+1640,Komandor,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+1679,L'Espoir,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+1694,La Renaixença,Hills,12,resolved,high,2236,188.0,8.246,41.63541667,5.38541667,17,True,min_depth_m,,False,,False,True,100,11.75,0.477,3.43,3.04
+1698,La Romanche,Passage,12,edge,,,,,,,,,,,,,,,,,,,
+1699,Labrador,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1709,Lameyre,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+1713,Landes,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1716,Lansdowne,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1717,Lapérouse,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1720,Lapulapu,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+1721,Larsen,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1725,Latakia,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1726,Lau,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1728,Laurentian,Channel,12,low_relief,,,,,,,,,,,,,,,,,,,
+1747,Lena,Seamount,12,low_relief,,,,,,,,,,,,,,,,,,,
+1755,Leven,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+1761,Lihou,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+1773,Little Bahama,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1776,Lobachevsky,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1780,Lombok,Basin,12,resolved,low,4510,118.0,8.746,-9.96041667,115.93125,40,False,max_depth_m,,False,,False,True,100,113.25,3.975,9.72,13.09
+1785,Lórien,Knoll,12,edge,,,,,,,,,,,,,,,,,,,
+1789,Louisa,Bank,12,resolved,high,34,176.0,10.308,-11.57708333,175.89375,40,False,min_depth_m,,False,,False,False,25,,,,
+1796,Loyola,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1800,Luzon,Plateau,12,resolved,high,1307,805.0,11.314,16.76041667,124.57708333,11,True,min_depth_m,,False,,False,True,100,,,,
+1802,Lyddan,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1803,Lynch,Seamount,12,resolved,high,2884,1576.0,7.826,32.78125,-54.17708333,40,False,min_depth_m,,False,,False,True,500,59.75,13.205,3.95,8.86
+1806,Macclesfield,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1814,Madagascar,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1830,Maimón,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1837,Malakhit,Guyot,12,resolved,high,324,1851.0,9.014,-12.78541667,-2.61458333,40,False,min_depth_m,384,True,,False,True,100,11.25,0.57,3.49,3.16
+1841,Mallory,Seamount,12,resolved,high,860,371.0,7.071,-36.95625,22.22291667,70,False,min_depth_m,,False,,False,True,500,,,,
+1843,Malpelo,Ridge,12,resolved,high,590,589.0,10.595,4.53125,-80.74375,40,False,min_depth_m,,False,,False,True,100,31.75,1.682,3.47,7.37
+1845,Malta,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+1853,Mangetsu,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1860,Mapmakers,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+1869,Margetts,Seamount,12,resolved,high,955,685.0,7.906,14.58958333,112.17708333,40,False,min_depth_m,,False,,False,True,500,,,8.63,6.18
+1873,Marie Byrd,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1879,Marion Dufresne,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1885,Marosszeky,Passage,12,low_relief,,,,,,,,,,,,,,,,,,,
+1888,Marshall,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1891,Martha,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1896,Mary Celeste,Seamounts,12,resolved,high,733,1150.0,9.0,36.70208333,-25.70208333,11,True,min_depth_m,,False,,False,True,500,14.75,3.256,3.35,4.83
+1898,Mascarene,Basin,12,resolved,low,4469,68.0,10.308,-13.07291667,57.06041667,40,False,max_depth_m,,False,,False,True,100,,,,
+1903,Mathematicians,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+1911,Maurice Ewing,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1914,Mawson,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1926,McKinley,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1927,McLeod,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+1930,McNish,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+1947,Melanesian,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+1949,Melita,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1950,Mellish,Reef,12,resolved,high,1,1003.0,3.202,-17.43541667,155.85625,70,False,min_depth_m,,False,,False,True,25,27.75,0.511,1.54,3.78
+1968,Mendoza,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+1980,Mermaid,Reef,12,resolved,high,1,406.0,1.5,-17.08125,119.59791667,16,True,min_depth_m,,False,,False,True,25,88.5,1.598,6.6,10.13
+1981,Mernoo,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+1991,Mid-Indian Ocean,Basin,12,resolved,low,5435,59.0,7.517,-10.06875,80.00625,11,True,max_depth_m,,False,,False,True,100,,,,
+1998,Mikhaylov,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2002,Milne,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+2018,Minerve,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+2020,Mirtoon,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2024,Misurata,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+2076,Morphey,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+2078,Morton,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2081,Moses,Reef,12,edge,,,,,,,,,,,,,,,,,,,
+2095,Muirfield,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+2096,Muiscas,Hole,12,edge,,,,,,,,,,,,,,,,,,,
+2102,Murman,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+2103,Muromtsev,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2104,Muroto,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+2112,Musashi,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2130,Nansei-Daito,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+2131,Nansei-Shoto,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2135,Napier,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2142,Naturaliste,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+2146,Nazareth,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2165,New Guinea,Basin,12,resolved,low,2171,46.0,8.139,-3.48541667,145.42708333,40,False,max_depth_m,,False,,False,True,100,,,,
+2168,Newfoundland,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2169,Newfoundland,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2172,Nias,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2192,Niobe,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2196,Nishi-Io,Knoll,12,resolved,high,2082,473.0,8.246,24.86041667,140.59375,11,True,min_depth_m,2110,True,,True,True,100,3.75,0.203,1.85,2.14
+2204,Nishi-Tenpo,Seamount,12,resolved,high,1160,667.0,9.014,27.16875,139.63958333,40,False,min_depth_m,1750,False,,False,True,500,96.75,19.225,9.27,11.25
+2205,Nishi-Yusei,Seamount,12,resolved,high,2668,270.0,10.794,23.78958333,136.17291667,11,True,min_depth_m,2090,False,,False,True,500,,,,
+2206,Nishinoomote,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2213,Nordenskjöld,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+2214,Nordkapp,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2219,Norske,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2222,North Banda,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2227,North Kanin,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2239,Northeast Georgia,Rise,12,resolved,high,1472,111.0,9.055,-51.91875,-33.23541667,11,True,min_depth_m,,False,,False,True,100,151.0,5.316,9.25,15.47
+2242,Northwest Georgia,Rise,12,resolved,high,1756,207.0,7.906,-52.71041667,-37.15208333,11,True,min_depth_m,,False,,False,True,100,99.5,3.957,13.74,9.68
+2254,Novelty,Shoal,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+2267,Oates,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2318,Orphan,Knoll,12,low_relief,,,,,,,,,,,,,,,,,,,
+2325,Osprey,Reef,12,resolved,high,1,31.0,0.5,-13.99791667,146.66041667,15,True,min_depth_m,,False,,False,True,25,53.75,0.898,4.59,3.89
+2326,Ost,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2330,Otranto,Valley,12,resolved,low,1481,180.0,8.602,39.48125,19.55625,40,False,max_depth_m,,False,,False,True,100,6.75,0.248,3.4,2.69
+2331,'Otu'eroa,Seamount,12,resolved,high,900,996.0,6.671,-18.16041667,-152.73541667,40,False,min_depth_m,,False,,False,True,500,80.25,15.738,5.79,11.2
+2335,Owen,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2341,Paisley,Seamount,12,resolved,high,275,1033.0,11.236,-14.17708333,41.46458333,44,False,min_depth_m,,False,,False,True,500,15.0,3.138,4.05,4.59
+2352,Pandora,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2363,Papua,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+2371,Parnaíba,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2373,Pastouret,Spur,12,resolved,high,4124,156.0,8.631,48.61875,-13.61458333,11,True,min_depth_m,,False,,False,True,100,36.75,1.872,7.88,4.22
+2383,Pearl and Hermes,Reef,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+2385,Pedro,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2389,Peirce,Seamount,12,resolved,high,1084,1232.5,7.906,53.66458333,-136.57291667,11,True,min_depth_m,,False,,False,True,500,99.25,22.197,10.18,10.61
+2390,Peloponnisos-Cretan,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2394,Penguin,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2395,Penguin,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2408,Perth,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2418,Petersen,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2422,Petrel,Bank,12,resolved,high,42,40.0,7.826,52.23125,179.88541667,17,True,min_depth_m,,False,,False,True,25,59.75,0.356,9.08,11.0
+2440,Pijao,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2462,Poincaré,Seamount,12,resolved,high,1998,410.0,8.062,15.32291667,-111.32291667,11,True,min_depth_m,,False,,False,True,500,,,,
+2465,Polarsirkel,Valley,12,resolved,low,4862,42.0,8.0,-64.76041667,7.99791667,41,False,max_depth_m,,False,,False,True,100,,,,
+2467,Polarstern,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+2471,Porcupine,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2479,Portlock,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+2507,Protector,Basin,12,resolved,low,4061,48.0,9.552,-58.93541667,-49.11458333,11,True,max_depth_m,,False,,False,True,100,,,,
+2510,Provençaux,Bank,12,resolved,high,200,145.0,0.0,35.58125,-2.41875,17,True,min_depth_m,,False,,False,True,25,56.5,1.263,5.84,4.51
+2541,Quitasueño,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2576,Reserve,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2577,Resolution,Guyot,12,resolved,high,1266,57.0,8.732,21.21875,174.25625,40,False,min_depth_m,,False,,False,True,100,,,,
+2580,Revelle,Guyot,12,resolved,high,1450,497.0,8.0,19.56041667,179.49375,40,False,min_depth_m,,False,,False,True,100,17.75,0.736,5.74,3.87
+2581,Revelle,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+2584,Rhodes,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2596,Rio Grande,Gap,12,edge,,,,,,,,,,,,,,,,,,,
+2608,Rockall,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+2610,Rockaway,Seamount,12,resolved,high,1586,321.0,8.062,36.15625,-52.16041667,40,False,min_depth_m,,False,,False,True,500,,,,
+2615,Roe,Bank,12,resolved,high,46,176.0,10.05,10.07708333,96.67708333,40,False,min_depth_m,,False,,False,True,25,5.0,0.062,2.31,2.71
+2617,Roggeveen,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+2625,Rosa,Seamount,12,resolved,high,587,1119.0,8.078,26.17291667,-115.04375,11,True,min_depth_m,,False,,False,True,500,67.5,11.622,7.33,4.44
+2629,Rose,Bank,12,resolved,high,296,288.5,8.201,-10.93958333,179.79375,11,True,min_depth_m,,False,,False,True,25,,,,
+2633,Ross,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2636,Røst,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2638,Rowley,Reefs,12,resolved,high,1,358.0,1.5,-17.33125,119.31875,16,True,min_depth_m,,False,,False,True,25,104.0,2.22,7.7,9.07
+2647,Russer,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2655,Saavedra,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2661,Sadko,Seamount,12,resolved,high,3114,1212.0,7.632,12.40208333,61.31041667,40,False,min_depth_m,,False,,False,True,500,86.0,19.219,10.09,10.52
+2669,Saharan,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+2679,Sakalave,Seamount,12,resolved,high,724,374.0,8.5,-18.36875,41.83958333,11,True,min_depth_m,,False,,False,True,500,,,,
+2683,Salerno,Valley,12,low_relief,,,,,,,,,,,,,,,,,,,
+2689,Samoan,Passage,12,edge,,,,,,,,,,,,,,,,,,,
+2694,San Clemente,Basin,12,resolved,low,2026,132.0,7.566,32.31875,-117.84375,11,True,max_depth_m,,False,,False,True,100,13.75,0.41,2.49,3.41
+2696,San Feliu,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+2702,San Martin,Seamounts,12,resolved,high,1015,1722.0,9.014,-58.54375,-94.87291667,41,False,min_depth_m,,False,,False,True,500,36.75,8.536,4.99,8.53
+2713,Sanders,Seamount,12,resolved,high,1425,502.0,9.708,-52.53541667,2.03541667,41,False,min_depth_m,,False,,False,True,500,202.5,46.614,13.28,18.65
+2728,São Paulo,Channel,12,edge,,,,,,,,,,,,,,,,,,,
+2738,Sarmiento,Ridge,12,resolved,high,1943,1516.0,8.0,-5.66458333,-82.59375,11,True,min_depth_m,,False,,False,True,100,,,,
+2743,Saunders,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2744,Saury,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2745,Savage,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2753,Schjetman,Reef,12,resolved,high,4403,478.0,8.382,16.15625,-179.02291667,40,False,min_depth_m,,False,,False,True,25,5.25,0.056,2.0,2.87
+2756,Schmitt-Ott,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2766,Scotia,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2768,Scott,Seachannel,12,edge,,,,,,,,,,,,,,,,,,,
+2771,Scott,Shoal,12,edge,,,,,,,,,,,,,,,,,,,
+2775,Seadragon,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2779,Seamap,Seachannel,12,resolved,low,4775,100.0,7.616,51.81458333,-162.28958333,40,False,max_depth_m,,False,,False,True,25,,,,
+2793,Senshu,Guyot,12,resolved,high,4976,375.0,10.05,26.33958333,146.36041667,11,True,min_depth_m,4100,False,,False,True,100,4.0,0.235,2.19,2.1
+2807,Sewell,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+2813,Shadrin,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2820,Shannon,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2845,Shona,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+2852,Shumagin,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2857,Sierra Leone,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2876,Sirte,Rise,12,edge,,,,,,,,,,,,,,,,,,,
+2882,Skerki,Channel,12,edge,,,,,,,,,,,,,,,,,,,
+2884,Sklinna,Bank,12,resolved,high,128,34.0,7.28,65.31458333,10.29375,11,True,min_depth_m,,False,,False,True,25,119.75,1.315,13.39,9.11
+2893,Snowden,Seamounts,12,edge,,,,,,,,,,,,,,,,,,,
+2898,Soldatov,Seamount,12,resolved,high,1142,653.0,8.322,-21.67708333,-82.11875,40,False,min_depth_m,850,False,,False,True,500,174.75,43.773,14.49,15.33
+2899,Soledad,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2912,Sørkapp,Bank,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+2918,South Alborán,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2919,South Australian,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2922,South Fiji,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2924,South Makassar,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+2941,Sovereign,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+2971,Stearns,Bank,12,resolved,high,437,944.0,8.944,-13.26041667,-173.11875,11,True,min_depth_m,,False,,False,True,25,,,,
+2974,Stefansson,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+2978,Stewart,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+2979,Steyns,Knoll,12,edge,,,,,,,,,,,,,,,,,,,
+2984,Stor,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+3007,Suiko,Guyot,12,resolved,high,950,278.0,9.849,44.54791667,170.21875,11,True,min_depth_m,,False,,False,True,100,13.0,0.591,3.81,3.04
+3013,Sulzberger,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3021,Surcouf,Seamount,12,resolved,high,863,2675.0,8.139,-9.23541667,53.01875,40,False,min_depth_m,,False,,False,True,500,36.75,8.312,7.67,6.27
+3024,Surveyor,Sea Channel,12,edge,,,,,,,,,,,,,,,,,,,
+3048,Tahoma,Reef,12,resolved,high,9,68.0,8.016,51.81041667,175.83958333,17,True,min_depth_m,,False,,False,True,25,45.25,0.688,10.84,3.57
+3066,Taney,Seamounts,12,resolved,high,2881,997.0,8.515,36.68958333,-125.27291667,11,True,min_depth_m,,False,,False,True,500,74.25,25.03,7.23,10.17
+3088,Tejo,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3089,Tema,Reef,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+3090,Tenji,Guyot,12,resolved,high,2361,56.0,10.404,48.92291667,168.50208333,11,True,min_depth_m,,False,,False,True,100,,,,
+3099,Terpenija,Spur,12,resolved,high,89,383.0,10.308,47.47708333,145.38125,40,False,min_depth_m,,False,,False,True,100,44.5,1.866,3.71,11.66
+3111,Thomas,Guyots,12,edge,,,,,,,,,,,,,,,,,,,
+3114,Thoulet,Seamount,12,low_relief,,,,,,,,,,,,,,,,,,,
+3121,Tiki,Basin,12,resolved,low,4437,80.0,10.308,-13.46458333,-135.58958333,40,False,max_depth_m,,False,,False,True,100,,,,
+3125,TINRO,Basin,12,low_relief,,,,,,,,,,,,,,,,,,,
+3133,Tobago,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3158,Træna,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+3161,Transkei,Basin,12,resolved,low,4734,55.0,9.124,-35.98541667,30.09791667,11,True,max_depth_m,,False,,False,False,100,,,,
+3180,Tryal,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+3182,Tsushima,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3192,Tunisian,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+3198,Tyrrhenian,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3200,Ubate,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+3206,Ulleung,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+3208,Ulm,Plateau,12,resolved,high,467,114.0,11.402,54.89791667,176.36041667,40,False,min_depth_m,,False,,False,True,100,168.0,5.984,11.9,15.37
+3211,Umnak,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3241,Vasco da Gama,Seamounts,12,resolved,high,2735,177.0,11.236,41.36875,-11.62708333,11,True,min_depth_m,,False,,False,True,500,,,,
+3247,Vema,Gap,12,resolved,low,5877,61.0,10.308,23.58541667,-67.03958333,40,False,max_depth_m,,False,,False,True,25,9.75,0.086,2.13,2.75
+3254,Venus,Bank,12,resolved,high,122,191.5,11.336,39.62291667,24.46458333,17,True,min_depth_m,,False,,False,True,25,6.5,0.074,2.61,2.03
+3271,Vines,Bank,12,edge,,,,,,,,,,,,,,,,,,,
+3283,Vogt,Guyot,12,resolved,high,1737,65.0,10.259,19.76458333,148.93125,11,True,min_depth_m,,False,,False,True,100,,,,
+3284,Volador,Seamount,12,resolved,high,1812,2637.0,8.016,26.53958333,-168.73125,11,True,min_depth_m,,False,,False,True,500,11.5,2.518,2.41,4.17
+3287,Vöring,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+3294,Wachusett,Ridge,12,edge,,,,,,,,,,,,,,,,,,,
+3297,Wairuna,Shoal,12,low_relief,,,,,,,,,,,,,,,,,,,
+3314,Watari,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+3324,West,Seamount,12,resolved,high,5247,76.0,10.966,26.50625,177.77291667,40,False,min_depth_m,805,False,,False,True,500,,,,
+3329,West European,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3335,West Scotia,Ridge,12,resolved,high,2633,255.0,10.0,-56.76041667,-56.40208333,11,True,min_depth_m,,False,,False,True,100,1.25,0.091,0.95,1.48
+3340,Whales Bay,Deeps,12,edge,,,,,,,,,,,,,,,,,,,
+3349,Wight,Bank,12,incomplete_flanks,,,,,,,,,,,,,,,,,,,
+3353,Wilder,Seamount,12,edge,,,,,,,,,,,,,,,,,,,
+3366,Woodlark,Basin,12,resolved,low,3314,113.0,7.81,-10.19375,153.79375,11,True,max_depth_m,,False,,False,True,100,201.75,7.799,14.73,3.73
+3367,Woolnough,Knoll,12,edge,,,,,,,,,,,,,,,,,,,
+3376,Wyville-Thomson,Ridge,12,resolved,high,413,55.0,6.403,60.04375,-7.32291667,17,True,min_depth_m,,False,,False,True,100,,,,
+3377,Wüst,Seamount,12,resolved,high,912,331.0,10.404,-33.78125,-3.59375,40,False,min_depth_m,,False,,False,True,500,,,,
+3384,Yakutat,Valley,12,incomplete_core,,,,,,,,,,,,,,,,,,,
+3395,Yermak,Plateau,12,low_relief,,,,,,,,,,,,,,,,,,,
+3410,Yupanqui,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+3428,Zélée,Bank,12,low_relief,,,,,,,,,,,,,,,,,,,
+3437,Zheglov,Seamount,12,resolved,high,3557,737.0,10.05,87.05208333,9.83958333,11,True,min_depth_m,,False,,False,True,500,44.25,9.733,9.83,6.2
+3467,Karusev,Seamount,12,resolved,high,1932,730.0,9.22,80.81875,-171.92291667,11,True,min_depth_m,2240,False,,False,True,500,305.0,75.609,19.1,13.25
+3479,Moana Wave,Ridge,12,resolved,high,4305,1445.0,10.689,-32.10625,-176.12291667,11,True,min_depth_m,,False,,False,True,100,8.0,0.37,,
+5540,Dowd,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+5564,Garakji,Knoll,12,edge,,,,,,,,,,,,,,,,,,,
+5980,Santa Catarina,Plateau,12,edge,,,,,,,,,,,,,,,,,,,
+6085,Ssangdungi,Hills,12,resolved,high,3625,120.0,7.382,-67.29791667,179.20208333,41,False,min_depth_m,3402,True,,False,True,100,,,6.51,6.4
+6144,Iulia,Mud Volcano,12,resolved,high,399,113.0,8.732,-75.98541667,165.64791667,11,True,min_depth_m,634,False,,False,True,25,6.75,0.103,1.36,4.62
+6145,Tergeste,Mud Volcano,12,resolved,high,400,109.0,7.906,-75.98541667,165.65625,11,True,min_depth_m,641,False,,False,True,25,8.0,0.122,1.33,4.25
+6305,Fiordland,Basin,12,resolved,low,4576,126.0,8.602,-45.64791667,165.68541667,11,True,max_depth_m,,False,,False,True,100,350.5,14.644,8.35,11.6
+6309,Hawke,Valley,12,edge,,,,,,,,,,,,,,,,,,,
+6310,Woolsey,Mound,12,edge,,,,,,,,,,,,,,,,,,,
+6313,Madden,Basin,12,edge,,,,,,,,,,,,,,,,,,,
+888781,Vaughan,Seamount,12,resolved,high,109,1752.0,10.259,-67.42291667,163.92708333,11,True,min_depth_m,250,False,,False,True,500,51.25,12.405,7.95,6.92
+889276,Hồng Phong,Hill,12,resolved,high,3179,234.0,7.433,9.93958333,111.50208333,40,False,min_depth_m,3272,True,,False,True,100,6.25,0.226,2.97,2.35
+889541,Taisho,Seamount,12,resolved,high,813,1483.0,8.062,33.73958333,171.91875,40,False,min_depth_m,732,True,,False,True,500,70.75,16.004,6.44,9.68
+889543,Vibelius,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+889544,Jennings,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+889546,McDonnell,Guyot,12,edge,,,,,,,,,,,,,,,,,,,
+890318,Punggur,Reef,12,low_relief,,,,,,,,,,,,,,,,,,,

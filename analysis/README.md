@@ -1,4 +1,97 @@
-# M3 native-face section transport
+# OSW code
+
+| To work on | Start here |
+|---|---|
+| Python builders, acquisition, and checks | This directory contains the scripts and their `test_*.py` files. The pipeline sections below show the corresponding inputs, outputs, and commands. |
+| Native CLI and browser WebAssembly | [Rust query source](../rust/osw-query/src/) · [Query contract and build commands](../plans/rust-query-store-v1.md) |
+| Browser applications | [Atlas](../atlas/) · [Almanac and query views](../almanac/) · [Heat event](../event/) · [Exchange](../exchange/) · [Column](../column/) · [Projections](../projections/) |
+| Validation and fixtures | [Local and CI commands](../CONTRIBUTING.md#validation) · [Test fixtures](fixtures/) · [Workflow definitions](../.github/workflows/) |
+
+For measurements and citations, see the [research and evidence index](../research/README.md).
+
+## Python pipelines
+
+- [Native-face section transport](#m3-native-face-section-transport)
+- [Heat-scale ledger](#heat-scale-ledger)
+- [OISST surface temperature](#oisst-snapshot-pipeline)
+- [RG Argo pressure layers](#rg-argo-pressure-layer-pipeline)
+- [OSCAR surface motion](#oscar-surface-motion-pipelines)
+- [Projection comparison](#projection-bakeoff)
+- [Detected objects](#detected-object-receipts)
+- [Province-wide bathymetry](#source-aligned-province-wide-bathymetry)
+- [Seafloor catalogs](#seafloor-catalogs)
+
+## Seafloor catalogs
+
+The [seafloor source and method notes](../research/seafloor-gazetteer-v1.md) document the 5,358 records, geometry, grid windows and offline checks. Start with the [pinned census](build_seafloor_gazetteer_v1.py). The [trench](build_trench_profiles_v1.py), [trough](build_troughs_v1.py), [deep](build_deeps_v1.py), [canyon](build_canyons_v1.py), [seamount](build_seamounts_v1.py) and [hill](build_hills_v1.py) builders are examples of feature-specific measurements.
+
+After the feature-specific builders, run [supplementary mapped surveys](build_seafloor_mapped_v1.py) for the remaining valid lines and outlines. Verify the [archived terrain packs](build_seafloor_terrain_v1.py) with `--check`. Rebuild the [inventory](build_seafloor_inventory_v1.py) last. It joins naming evidence, reads [reported dimensions](seafloor_dimensions.py), computes [local measurements](seafloor_terrain.py) and finds neighbouring locators. Run the [data tests](test_seafloor_terrain.py), then use `python analysis/test_seafloor_terrain_browser.py --all` from the repository root to [visit every record](test_seafloor_terrain_browser.py).
+
+The [ridge builder](build_ridges_v1.py) samples repeated sections along the source lines, writes the along-ridge summaries and raw-section views, and supports offline rebuilds from the pinned native-cell archive.
+
+The [basin builder](build_basins_v1.py) samples mapped outlines in local equal-area grids and writes the depth distributions, area and volume estimates, and atlas maps. Its archived native-cell inputs support offline rebuilds.
+
+The [fracture zone builder](build_fracture_zones_v1.py) uses the ridge survey’s geodesic station and section sampling. It measures cross-trace depth differences and checks for local trough relief and width.
+
+The [guyot builder](build_guyots_v1.py) uses the paired-summit method and adds a map and area estimate for the shallowest 50 m of each supported upper footprint.
+
+The [bank builder](build_banks_v1.py) uses the basin survey’s equal-area sampling and adds shallower depth bands and estimates of shallow seabed area.
+
+The [knoll builder](build_knolls_v1.py) uses the smaller summit sections to measure widths in two directions and the supported area and volume near the summit.
+
+The [peak builder](build_peaks_v1.py) uses paired sections, requires four submerged native cells inside an outline, and measures summit widths only where both crossings are supported inside that outline.
+
+The [valley builder](build_valleys_v1.py) combines repeated sections along mapped lines with equal-area depth distributions inside mapped outlines. Both views rebuild from a shared native-cell archive.
+
+The [escarpment builder](build_escarpments_v1.py) measures opposite-side depth differences and 2 km slopes along mapped edges. It uses the [same line and outline build workflow](seafloor_line_outlines.py) as the Valley atlas.
+
+The [spur builder](build_spurs_v1.py) applies the shared ridge crest and width measurements at spur scale and maps the depth distributions of the separate outlines.
+
+The [rise builder](build_rises_v1.py) compares median depths across broad cuts, measures width at two levels, and maps outlines with depth bins that resolve shallow terrain.
+
+The [seamount group builder](build_seamount_groups_v1.py) measures separate highs across mapped lines and counts connected shallow patches at fixed depth thresholds inside mapped outlines.
+
+The [terrace builder](build_terraces_v1.py) resolves gentle spans and bounding slopes along mapped lines and computes a slope layer on each equal-area outline grid.
+
+The [sea-channel builder](build_sea_channels_v1.py) shares the valley floor and width measurements and calculates grades between adjacent supported floors in the same mapped line part.
+
+The [Channel builder](build_channels_v1.py) applies the same line survey to the exact `Channel` term using its own cells and source receipt.
+
+The [plateau builder](build_plateaus_v1.py) measures central depth spread and flank relief, and uses equal-area samples to map gentle top surfaces relative to a shallow reference depth.
+
+The [abyssal plain builder](build_abyssal_plains_v1.py) measures central-band depth and near-level spans along lines and classifies slopes on each equal-area outline grid.
+
+The [reef builder](build_reefs_v1.py) measures trace-connected shallow widths and outline depth bands. It keeps the equal-area sample count and the distinct native submerged cell count as separate measures of coverage.
+
+The [reef group builder](build_reef_groups_v1.py) surveys the exact `Reefs` term. It reuses the reef line method and maps the edges of shallow patches and native cells contributing to coverage limits.
+
+The [hill group builder](build_hill_groups_v1.py) measures cross-section relief and widths along mapped lines. It maps local depth variation and distinct highs within equal-area outline surveys.
+
+The [fan builder](build_fans_v1.py) measures the change in central depth between adjacent supported cuts and maps binned slope and depth inside mapped fan outlines.
+
+The [hole builder](build_holes_v1.py) measures local floor width and relief and traces the patch around the deepest sampled position at three levels. Patch length and width require data around the full patch inside the gazetteer outline.
+
+The [caldera builder](build_calderas_v1.py) maps floor patches, identifies depressions that stay enclosed below their connection to a survey edge, and estimates their area, dimensions, and volume.
+
+The [shoal builder](build_shoals_v1.py) shares the reef coverage rules, calculates the dimensions of supported shallow patches, and projects native cell edges for the outlines with too few distinct submerged cells.
+
+The [gap builder](build_gaps_v1.py) measures cross-gap floors and along-line grades. It finds the deepest connected route between the end bands of a mapped outline and preserves the source cell for each step.
+
+The [canyon group builder](build_canyon_groups_v1.py) resolves multiple floors per cut using distinct depth crossings, then maps depth and binned slope across the group outlines.
+
+The [shelf builder](build_shelves_v1.py) measures local transitions from gentle to steeper seabed and maps gentle shelf areas within fixed depth limits.
+
+The [slope builder](build_slopes_v1.py) measures sustained downhill spans on native-grid sections, flags their search boundaries, and maps slope classes inside the gazetteer outlines.
+
+The [knoll group builder](build_knoll_groups_v1.py) applies the hill-group relief survey and measures the connected upper footprint of each resolved high where closure and grid coverage support it.
+
+The [seamount chain builder](build_seamount_chains_v1.py) identifies summits along the shallow-depth trace and measures the width and spacing of supported summits within each mapped part.
+
+The [passage builder](build_passages_v1.py) measures cross-passage floors and finds the deepest connected grid route between end zones in a buffered corridor around each mapped line.
+
+The [saddle builder](build_saddles_v1.py) maps depth inside outlines and line corridors, tests perpendicular sections for opposing relief, and measures the widths of the dip and crest where the grid supports two crossings.
+
+## M3 native-face section transport
 
 `prepare_oras5_drake_request.py` writes an exact, checksum-receipted dry-run
 CDS request by default. Downloading is opt-in and requires the external
@@ -214,7 +307,7 @@ python -m unittest test_prepare_oras5_drake_request.py `
 The committed section result is explicitly synthetic. It verifies the
 calculation pathway and does not estimate Drake Passage heat transport.
 
-# Heat-scale ledger
+## Heat-scale ledger
 
 `heat_zone_ledger.py` converts either a water-volume temperature excess or a
 sustained heat-transport rate into integrated energy and an ideal latent-melt
