@@ -332,6 +332,6 @@ Implementation planning is authorized next but remains unopened.
 - [Architecture](ARCHITECTURE.md)
 - [Package boundaries](PACKAGE_BOUNDARIES.md)
 - [PITFALL register](../../design/pitfalls/README.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Design and Code Rigor roles review](../../signals/roles/check/design-code-rigor-roles-check-2026-09-07.md)

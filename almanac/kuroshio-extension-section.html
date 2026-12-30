@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kuroshio Extension in depth · OSW</title>
+  <meta name="description" content="Compare two HYCOM model snapshots at four depth sections across the Kuroshio Extension.">
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="atlas-journeys.css">
+  <script src="preview-data.js" defer></script>
+  <script src="kuroshio-extension-section.js" defer></script>
+</head>
+<body class="section-page">
+  <a class="skip" href="#main">Skip to the depth section</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas">
+      <a href="public-map.html?atlas-feature=current%3Akuroshio-extension">Back to the atlas</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="section-intro" aria-labelledby="section-title">
+      <div>
+        <h1 id="section-title">Kuroshio Extension in depth</h1>
+        <p class="section-lead">Choose a line east of Japan to look below the surface. Switch dates at that line to see what changed in the model.</p>
+        <p class="section-context">145° to 160° E · HYCOM GOFS 3.1</p>
+        <p class="section-question">At 145° E, 35° N and 300 m, which snapshot shows stronger eastward flow? <a href="?section=145&amp;date=2022-01-15&amp;extent=1500&amp;lat=35&amp;depth=300#velocity-title">Open the comparison sample</a>.</p>
+      </div>
+      <figure class="section-map">
+        <svg viewBox="235 45 612 236" role="group" aria-labelledby="track-title track-desc">
+          <title id="track-title">Four model sections of the Kuroshio Extension east of Japan</title>
+          <desc id="track-desc">Choose a north–south line at 145, 150, 155, or 160 degrees east. The dot follows the latitude selected on that section.</desc>
+          <image href="../figures/osw-ocean-relief-gebco-2026.webp" x="-4640" y="-720" width="5760" height="2880" aria-hidden="true"/>
+          <image href="../figures/osw-kuroshio-relief-gebco-2026.webp" width="800" height="400" aria-hidden="true"/>
+          <g id="section-tracks"></g>
+          <circle id="map-probe" cx="559.36" cy="160" r="5" visibility="hidden"/>
+        </svg>
+        <figcaption>Select a line to open its section. Gold marks the active cut. Relief from <a href="https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa">GEBCO_2026</a>.</figcaption>
+      </figure>
+    </section>
+    <section class="velocity-panel" aria-labelledby="velocity-title">
+      <div class="section-toolbar">
+        <h2 id="velocity-title">East–west velocity</h2>
+        <label class="depth-picker">Longitude
+          <select id="section-picker">
+            <option value="145">145° E</option>
+            <option value="150">150° E</option>
+            <option value="155">155° E</option>
+            <option value="160">160° E</option>
+          </select>
+        </label>
+        <fieldset class="snapshot-picker">
+          <legend>Model snapshot</legend>
+          <label><input type="radio" name="snapshot" value="2022-01-15" checked> Jan 15, 2022</label>
+          <label><input type="radio" name="snapshot" value="2022-07-15"> Jul 15, 2022</label>
+        </fieldset>
+        <label class="depth-picker">Display to
+          <select id="depth-limit">
+            <option value="1500">1,500 m</option>
+            <option value="5000">5,000 m</option>
+          </select>
+        </label>
+      </div>
+      <div class="section-status">
+        <p id="frame-status" role="status">Loading the model section…</p>
+        <button type="button" id="retry-frame" hidden>Retry snapshot</button>
+        <a id="frame-source" hidden>Open this snapshot’s source record</a>
+      </div>
+      <div class="section-inspector">
+        <label>Latitude
+          <select id="latitude-sample" disabled></select>
+        </label>
+        <label>Depth
+          <select id="depth-sample" disabled></select>
+        </label>
+        <output id="velocity-sample" for="latitude-sample depth-sample" aria-live="polite">Select a model sample.</output>
+      </div>
+      <div class="sample-sharing">
+        <button type="button" id="copy-sample" disabled>Copy sample link</button>
+        <a id="sample-link" hidden>Sample link</a>
+        <span id="sample-share-status" role="status"></span>
+      </div>
+      <figure id="section-figure" class="section-figure">
+        <canvas id="velocity-chart" role="img" aria-label="Depth section of east–west velocity" aria-describedby="section-caption">
+          Use the latitude and depth controls to read the model values.
+        </canvas>
+        <div class="velocity-legend" aria-label="Velocity in metres per second, from westward in blue to eastward in orange">
+          <span>Westward</span><div class="velocity-key"><span>−1.5</span><span>0</span><span>+1.5</span></div><span>Eastward</span>
+          <span class="missing-key">No sample</span>
+        </div>
+        <figcaption id="section-caption">Velocity in m/s. Each block shows one native model sample. Click the plot or use the controls to read a specific location.</figcaption>
+      </figure>
+      <p class="section-footnote">January and July share a grid at each longitude. All four cuts use the same color scale. Latitude coverage varies by cut, and model levels are spaced farther apart at depth.</p>
+    </section>
+    <footer class="section-sources">
+      <a href="https://tds.hycom.org/thredds/dodsC/GLBy0.08/expt_93.0/uv3z/2022">HYCOM archive</a>
+      <a href="../plans/zonal-current-velocity-curtains-protocol-v1.md">Section methods and scope</a>
+      <a href="../research/current-depth-zonal-current-kuroshio-extension-velocity-curtains-source-review-v1.json">Source review</a>
+      <a href="gulf-stream-widths.html">Compare Gulf Stream widths</a>
+    </footer>
+  </main>
+</body>
+</html>

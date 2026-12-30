@@ -29,10 +29,12 @@ observational analysis, assimilative reanalysis, simulation, or conceptual
 synthesis; an integrated quantity can come from any suitable source.
 
 For the formal type × identity-test system behind these chapters, open
-[Classifying Ocean Objects](../CLASSIFICATION.md) and its
+[Classifying Ocean Objects](CLASSIFICATION.md) and its
 [116-term registry](../research/ocean-object-classification.csv). The companion
 [relationship registry](../research/ocean-object-relations.csv) records how
 objects carry, bound, transform, steer, overlap, and measure one another.
+See the [research and evidence index](../research/README.md) for observations,
+data tables, and worked studies.
 
 ## Find a concept by the question you have
 
@@ -143,4 +145,4 @@ See the [literature grounding](../signals/discover/websearch/ocean-object-taxono
 
 ## Navigate
 
-[Project home](../README.md) · [Motion research](../MOTION.md) · [Heatmass notes](../HEATMASS.md) · [Source register](../SOURCE-REGISTER.md)
+[Project home](../README.md) · [Motion research](../research/studies/MOTION.md) · [Heatmass notes](../research/studies/HEATMASS.md) · [Source register](../SOURCE-REGISTER.md)

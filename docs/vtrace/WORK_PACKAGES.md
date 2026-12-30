@@ -230,6 +230,6 @@ authorized by this file.
 - [Interfaces](INTERFACES.md)
 - [Detailed Design](DESIGN.md)
 - [Code Rigor](CODE_RIGOR.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Implementation Planning roles review](../../signals/roles/check/implementation-planning-roles-check-2026-09-07.md)

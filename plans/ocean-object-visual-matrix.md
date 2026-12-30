@@ -81,7 +81,7 @@ and textual counts cannot drift.
 ## Data and generation
 
 Inputs are the two UTF-8 CSV registries. Rows are sorted by declared object ID;
-type order follows `CLASSIFICATION.md`. The script performs no network access,
+type order follows `guides/CLASSIFICATION.md`. The script performs no network access,
 uses no timestamps, and writes stable formatting. It fails on unknown enums,
 duplicate IDs/names, empty anchors, or count disagreement with tests.
 

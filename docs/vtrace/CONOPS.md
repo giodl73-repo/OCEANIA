@@ -361,9 +361,9 @@ deliberately visual-only comparison.
 ## Source links
 
 - [Mission](MISSION.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [Pitfall register](../../design/pitfalls/README.md)
-- [Motion study](../../MOTION.md)
+- [Motion study](../../research/studies/MOTION.md)
 - [Atlas method](../../atlas/README.md)
 - [Review roles](../../.roles/ROLE.md)
 

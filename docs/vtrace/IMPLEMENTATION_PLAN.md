@@ -251,7 +251,7 @@ proposed and require controlled Verification IDs before execution.
 - [Code Rigor](CODE_RIGOR.md)
 - [Interfaces](INTERFACES.md)
 - [Package Boundaries](PACKAGE_BOUNDARIES.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [PITFALL register](../../design/pitfalls/README.md)
 - [Native roles](../../.roles/ROLE.md)
 - [Implementation Planning roles review](../../signals/roles/check/implementation-planning-roles-check-2026-09-07.md)

@@ -9,7 +9,7 @@ endorsement, or review.
 
 The scope is the existing OSW repository and its path from a research-rich
 review branch to a coherent, evidence-linked public ocean atlas. The
-[central roadmap](../../ROADMAP.md) controls product sequence. VTRACE records
+[central roadmap](../../plans/ROADMAP.md) controls product sequence. VTRACE records
 why that sequence exists, what the product must do, and what evidence permits a
 claim or release.
 

@@ -167,7 +167,7 @@ def test_ocean_object_classification_registry() -> None:
     assert all(row["identity_test"] and row["geometry"] for row in rows)
     assert all(row["external_anchor"] and row["guide"] and row["status"] for row in rows)
 
-    classification = (ROOT / "CLASSIFICATION.md").read_text(encoding="utf-8")
+    classification = (GUIDES / "CLASSIFICATION.md").read_text(encoding="utf-8")
     normalized_classification = " ".join(classification.split())
     assert "116 core terms across 13 types" in classification
     assert REGISTRY.name in classification

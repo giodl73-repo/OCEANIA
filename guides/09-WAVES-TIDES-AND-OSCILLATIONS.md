@@ -166,7 +166,7 @@ identify the same wave mode.
 
 ## Next
 
-[Plumes, Upwelling, and Vertical Exchange](../CLASSIFICATION.md#next-research-layers)
+[Plumes, Upwelling, and Vertical Exchange](CLASSIFICATION.md#next-research-layers)
 will distinguish source-tagged material bodies from vertical-motion processes.
 
-[Field Guide index](README.md) · [Seafloor and Topographic Steering](08-SEAFLOOR-COASTS-AND-TOPOGRAPHIC-STEERING.md) · [Classification](../CLASSIFICATION.md)
+[Field Guide index](README.md) · [Seafloor and Topographic Steering](08-SEAFLOOR-COASTS-AND-TOPOGRAPHIC-STEERING.md) · [Classification](CLASSIFICATION.md)

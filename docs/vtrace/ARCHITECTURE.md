@@ -257,7 +257,7 @@ the one-way evidence authority or forbidden dependency directions.
 - [Detailed package boundaries](PACKAGE_BOUNDARIES.md)
 - [Requirements](REQUIREMENTS.md)
 - [PITFALL register](../../design/pitfalls/README.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [Native roles](../../.roles/ROLE.md)
 
 The native-role fixed-point review is recorded in

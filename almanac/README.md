@@ -1,5 +1,225 @@
 # Ocean motion almanac
 
+## Current research and public preview
+
+Use the working collections below to explore currents, eddies, seafloor features and exchange. The [earlier release notes](#earlier-release-and-route-review) describe older snapshots.
+
+| Explore | What you can find |
+|---|---|
+| [Currents](lengths.html) | 111 length estimates, [direct width references for 94 currents](widths.html), [seasonal comparisons](seasons.html) and [dated Gulf Stream maps](dated-current.html) |
+| [Eddies](eddies.html) | 136 entries spanning individual source records, recurring regions and families, with 468 evidence records including 203 size references |
+| [Fronts and regional sections](index.html#motion-map-section) | [Antilles sections](antilles-sections.html), [monthly Pacific NECC sections](necc-section.html) and [the Kuroshio Extension in depth](kuroshio-extension-section.html) |
+| [Seafloor names and maps](seafloor-inventory.html?map=world#inventory-world) | [Counts for every term](#seafloor-coverage-by-term), [individual catalog methods](#seafloor-catalogs) and [the evidence guide](../research/seafloor-gazetteer-v1.md) |
+| [Ocean states](../atlas/) | [56 Longhurst provinces](../research/longhurst-province-reference.csv), [water-column addresses](../column/) and [exchange across borders](../exchange/) |
+
+## Seafloor coverage by term
+
+To explore the working atlas locally, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root. Open the [local seafloor map](http://127.0.0.1:8000/almanac/seafloor-inventory.html?map=world#inventory-world). Search or filter, pick a dot and switch to a regional view. Stop the server with Ctrl+C.
+
+The [full seafloor inventory](seafloor-inventory.html) has a 48 km terrain map and two sections for each of **5,358 approved GEBCO records**. Search by name or ID, [compare 83 feature types](seafloor-inventory.html#inventory-types), and export matching records or individual grid readings. Of these records, 2,920 have a feature-specific profile, 219 more have a supplementary mapped profile and 2,219 have local terrain only. [Inventory sources and method](../research/seafloor-gazetteer-v1.md#complete-inventory)
+
+Try the [local high near Bouchard Seamount](seafloor-inventory.html?feature=378&through=extremum&offset=500#local-terrain), the [100 m crossings at Albatross Bank](seafloor-inventory.html?feature=59&depth=100#local-terrain) or [bed elevation at Segawa Trough](seafloor-inventory.html?feature=890565#local-terrain). Switch from shaded relief to source codes to see where the surface grid relies on estimates. Local sections can include neighbouring features.
+
+Open [shared depth samples](seafloor-inventory.html?coverage=shared_cell) to compare the 46 flagged records. The blue diamond marks the shared cell, and the gold ring marks the gazetteer locator. Follow the depth link to a cross-section through the sample. A closed contour shows its direct-source cell count. The terrain grid CSV identifies the positions inside that contour. [Shared-cell attribution review](../research/seafloor-gazetteer-v1.md#outline-review-for-the-23-shared-cell-pairs)
+
+Browse the [51 names outside the specialist catalogs](seafloor-inventory.html?coverage=other_terms), from pingos to mud volcanoes. Read [how features got their names](seafloor-inventory.html?field=origin), follow [a survey vessel](seafloor-inventory.html?field=discoverer&q=Hakuho-maru), or jump from [Japan Trench to nearby names](seafloor-inventory.html?feature=1463#inventory-nearby). The [naming guide](../research/seafloor-gazetteer-v1.md#name-and-discovery) covers the source credits, dates and repeated names.
+
+Filter [1,852 features with reported dimensions](seafloor-inventory.html?coverage=sizes) and download the matching quantities as CSV. The [dimensions guide](../research/seafloor-gazetteer-v1.md#reported-dimensions) explains the 3,546 values, their units and the 25 depth or relief checks.
+
+See [measurements for all 15 tablemounts, mud volcanoes, sills, pingo groups and aprons](../research/seafloor-gazetteer-v1.md#measurements-for-five-uncommon-seafloor-types), with individual maps and survey limits.
+
+Compare [Davis and Fram in the Exchange Observatory](../exchange/#ocean-gateways), explore the [48-record gateway audit](../research/seafloor-gazetteer-v1.md#gateway-audit), or compare [caldera dimensions and sampled depths](../research/seafloor-gazetteer-v1.md#caldera-comparison).
+
+<details>
+<summary>All 83 GEBCO terms and their coverage counts</summary>
+
+Each term links to its names on the map. The final three columns count each ID once by the most detailed supported survey in the 27 December 2026 snapshot. The source keeps singular, plural and legacy spellings separate. Its one `UNKNOWN` entry is [Grand Banks of Newfoundland](seafloor-inventory.html?feature=1186).
+
+| GEBCO term | Records | Feature-specific | Supplementary mapped | Local only |
+|---|---:|---:|---:|---:|
+| [Abyssal Plain](seafloor-inventory.html?type=Abyssal%20Plain&map=world#inventory-world) | 52 | 16 | 0 | 36 |
+| [Apron](seafloor-inventory.html?type=Apron&map=world#inventory-world) | 2 | 0 | 1 | 1 |
+| [Bank](seafloor-inventory.html?type=Bank&map=world#inventory-world) | 417 | 53 | 15 | 349 |
+| [Banks](seafloor-inventory.html?type=Banks&map=world#inventory-world) | 8 | 5 | 0 | 3 |
+| [Bars](seafloor-inventory.html?type=Bars&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Basin](seafloor-inventory.html?type=Basin&map=world#inventory-world) | 277 | 72 | 27 | 178 |
+| [Basin and Ridge Province](seafloor-inventory.html?type=Basin%20and%20Ridge%20Province&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Borderland](seafloor-inventory.html?type=Borderland&map=world#inventory-world) | 3 | 0 | 2 | 1 |
+| [Caldera](seafloor-inventory.html?type=Caldera&map=world#inventory-world) | 10 | 7 | 0 | 3 |
+| [Calderas](seafloor-inventory.html?type=Calderas&map=world#inventory-world) | 1 | 1 | 0 | 0 |
+| [Canyon](seafloor-inventory.html?type=Canyon&map=world#inventory-world) | 451 | 451 | 0 | 0 |
+| [Canyon Province](seafloor-inventory.html?type=Canyon%20Province&map=world#inventory-world) | 3 | 0 | 3 | 0 |
+| [Canyons](seafloor-inventory.html?type=Canyons&map=world#inventory-world) | 19 | 14 | 0 | 5 |
+| [Cap](seafloor-inventory.html?type=Cap&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Channel](seafloor-inventory.html?type=Channel&map=world#inventory-world) | 19 | 7 | 0 | 12 |
+| [Cone](seafloor-inventory.html?type=Cone&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Continental Slope](seafloor-inventory.html?type=Continental%20Slope&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Deep](seafloor-inventory.html?type=Deep&map=world#inventory-world) | 23 | 23 | 0 | 0 |
+| [Deeps](seafloor-inventory.html?type=Deeps&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Discordance](seafloor-inventory.html?type=Discordance&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Escarpment](seafloor-inventory.html?type=Escarpment&map=world#inventory-world) | 74 | 53 | 0 | 21 |
+| [Fan](seafloor-inventory.html?type=Fan&map=world#inventory-world) | 25 | 12 | 0 | 13 |
+| [Finger](seafloor-inventory.html?type=Finger&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Fracture Zone](seafloor-inventory.html?type=Fracture%20Zone&map=world#inventory-world) | 157 | 143 | 0 | 14 |
+| [Fracture Zone Province](seafloor-inventory.html?type=Fracture%20Zone%20Province&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Fracture Zone System](seafloor-inventory.html?type=Fracture%20Zone%20System&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Gap](seafloor-inventory.html?type=Gap&map=world#inventory-world) | 20 | 12 | 0 | 8 |
+| [Ground](seafloor-inventory.html?type=Ground&map=world#inventory-world) | 2 | 0 | 1 | 1 |
+| [Guyot](seafloor-inventory.html?type=Guyot&map=world#inventory-world) | 203 | 82 | 0 | 121 |
+| [Guyots](seafloor-inventory.html?type=Guyots&map=world#inventory-world) | 10 | 6 | 0 | 4 |
+| [Hill](seafloor-inventory.html?type=Hill&map=world#inventory-world) | 335 | 289 | 0 | 46 |
+| [Hill Province](seafloor-inventory.html?type=Hill%20Province&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Hills](seafloor-inventory.html?type=Hills&map=world#inventory-world) | 66 | 53 | 0 | 13 |
+| [Hole](seafloor-inventory.html?type=Hole&map=world#inventory-world) | 29 | 9 | 0 | 20 |
+| [Knoll](seafloor-inventory.html?type=Knoll&map=world#inventory-world) | 196 | 102 | 0 | 94 |
+| [Knolls](seafloor-inventory.html?type=Knolls&map=world#inventory-world) | 17 | 13 | 0 | 4 |
+| [Levee](seafloor-inventory.html?type=Levee&map=world#inventory-world) | 5 | 5 | 0 | 0 |
+| [Lobe](seafloor-inventory.html?type=Lobe&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Mound](seafloor-inventory.html?type=Mound&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Mounds](seafloor-inventory.html?type=Mounds&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Mud Volcano](seafloor-inventory.html?type=Mud%20Volcano&map=world#inventory-world) | 3 | 0 | 0 | 3 |
+| [Pass](seafloor-inventory.html?type=Pass&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Passage](seafloor-inventory.html?type=Passage&map=world#inventory-world) | 13 | 7 | 0 | 6 |
+| [Peak](seafloor-inventory.html?type=Peak&map=world#inventory-world) | 13 | 9 | 0 | 4 |
+| [Pingos](seafloor-inventory.html?type=Pingos&map=world#inventory-world) | 3 | 0 | 3 | 0 |
+| [Plain](seafloor-inventory.html?type=Plain&map=world#inventory-world) | 5 | 2 | 0 | 3 |
+| [Plateau](seafloor-inventory.html?type=Plateau&map=world#inventory-world) | 60 | 17 | 0 | 43 |
+| [Promontory](seafloor-inventory.html?type=Promontory&map=world#inventory-world) | 3 | 0 | 2 | 1 |
+| [Province](seafloor-inventory.html?type=Province&map=world#inventory-world) | 2 | 0 | 2 | 0 |
+| [Re-entrant](seafloor-inventory.html?type=Re-entrant&map=world#inventory-world) | 2 | 0 | 2 | 0 |
+| [Reef](seafloor-inventory.html?type=Reef&map=world#inventory-world) | 73 | 8 | 1 | 64 |
+| [Reefs](seafloor-inventory.html?type=Reefs&map=world#inventory-world) | 12 | 2 | 2 | 8 |
+| [Ridge](seafloor-inventory.html?type=Ridge&map=world#inventory-world) | 400 | 209 | 117 | 74 |
+| [Ridges](seafloor-inventory.html?type=Ridges&map=world#inventory-world) | 8 | 5 | 0 | 3 |
+| [Rift](seafloor-inventory.html?type=Rift&map=world#inventory-world) | 3 | 3 | 0 | 0 |
+| [Rise](seafloor-inventory.html?type=Rise&map=world#inventory-world) | 96 | 48 | 0 | 48 |
+| [Saddle](seafloor-inventory.html?type=Saddle&map=world#inventory-world) | 13 | 9 | 0 | 4 |
+| [Salt Dome Province](seafloor-inventory.html?type=Salt%20Dome%20Province&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Sand Ridge Province](seafloor-inventory.html?type=Sand%20Ridge%20Province&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Scarp](seafloor-inventory.html?type=Scarp&map=world#inventory-world) | 2 | 0 | 2 | 0 |
+| [Sea Channel](seafloor-inventory.html?type=Sea%20Channel&map=world#inventory-world) | 22 | 18 | 1 | 3 |
+| [Sea Valley](seafloor-inventory.html?type=Sea%20Valley&map=world#inventory-world) | 1 | 1 | 0 | 0 |
+| [Sea Valleys](seafloor-inventory.html?type=Sea%20Valleys&map=world#inventory-world) | 1 | 1 | 0 | 0 |
+| [Seabight](seafloor-inventory.html?type=Seabight&map=world#inventory-world) | 1 | 0 | 0 | 1 |
+| [Seachannel](seafloor-inventory.html?type=Seachannel&map=world#inventory-world) | 30 | 17 | 3 | 10 |
+| [Seamount](seafloor-inventory.html?type=Seamount&map=world#inventory-world) | 1,546 | 696 | 7 | 843 |
+| [Seamount Chain](seafloor-inventory.html?type=Seamount%20Chain&map=world#inventory-world) | 16 | 16 | 0 | 0 |
+| [Seamount Group](seafloor-inventory.html?type=Seamount%20Group&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Seamount Province](seafloor-inventory.html?type=Seamount%20Province&map=world#inventory-world) | 4 | 2 | 0 | 2 |
+| [Seamounts](seafloor-inventory.html?type=Seamounts&map=world#inventory-world) | 124 | 79 | 0 | 45 |
+| [Shelf](seafloor-inventory.html?type=Shelf&map=world#inventory-world) | 18 | 9 | 0 | 9 |
+| [Shoal](seafloor-inventory.html?type=Shoal&map=world#inventory-world) | 22 | 2 | 0 | 20 |
+| [Shoals](seafloor-inventory.html?type=Shoals&map=world#inventory-world) | 3 | 0 | 0 | 3 |
+| [Sill](seafloor-inventory.html?type=Sill&map=world#inventory-world) | 2 | 0 | 1 | 1 |
+| [Slope](seafloor-inventory.html?type=Slope&map=world#inventory-world) | 11 | 7 | 0 | 4 |
+| [Spur](seafloor-inventory.html?type=Spur&map=world#inventory-world) | 72 | 57 | 1 | 14 |
+| [Tablemount](seafloor-inventory.html?type=Tablemount&map=world#inventory-world) | 5 | 0 | 0 | 5 |
+| [Terrace](seafloor-inventory.html?type=Terrace&map=world#inventory-world) | 35 | 19 | 4 | 12 |
+| [Trench](seafloor-inventory.html?type=Trench&map=world#inventory-world) | 39 | 39 | 0 | 0 |
+| [Trough](seafloor-inventory.html?type=Trough&map=world#inventory-world) | 146 | 145 | 0 | 1 |
+| [UNKNOWN](seafloor-inventory.html?type=UNKNOWN&map=world#inventory-world) | 1 | 0 | 1 | 0 |
+| [Valley](seafloor-inventory.html?type=Valley&map=world#inventory-world) | 102 | 62 | 10 | 30 |
+| [Valleys](seafloor-inventory.html?type=Valleys&map=world#inventory-world) | 4 | 3 | 1 | 0 |
+| **Total** | **5,358** | **2,920** | **219** | **2,219** |
+
+</details>
+
+## Seafloor catalogs
+
+The working [Seafloor atlas](seafloor.html) has profiles for 39 GEBCO trenches and four regional trench additions. The [Trough catalog](seafloor.html?type=trough) opens all 146 approved records with 145 measured profiles and 26 calculated outline areas. Its coverage filter can find the 44 locator-based profiles and the 109 profiles with widths at 250 m above the local floor. See the [source receipt and method](../research/seafloor-gazetteer-v1.md) for how its measurements are scoped.
+
+The [Deep catalog](seafloor.html?type=deep) has all 23 approved named deeps with local profiles. Fourteen mapped outlines also have a depth scan across the full gazetteer footprint. The atlas distinguishes that grid depth from the deepest cell on the cut and any depth reported by the gazetteer. [Deep sources and method](../research/seafloor-gazetteer-v1.md#deeps)
+
+The [Canyon catalog](seafloor.html?type=canyon) has local profiles for all 451 approved named canyons. Search by name or gazetteer ID and filter to the 264 profiles supported by mapped geometry, the 187 locator-based profiles, or the 406 with a measured width at 100 m above the local floor. [Canyon sources and method](../research/seafloor-gazetteer-v1.md#canyons)
+
+The [Seamount catalog](seafloor.html?type=seamount) has 1,546 named records and 696 with paired summit cuts. It includes all 584 with valid gazetteer outlines and 104 that passed the reported summit checks. Use the coverage filter to find the 676 with comparable widths on both cuts or the 457 with closed upper footprints and area and volume estimates. Both filters use a plane 500 m below the summit. Axial and Cobb have separate finer-grid depth comparisons. [Seamount sources and method](../research/seafloor-gazetteer-v1.md#seamounts)
+
+The [Hill catalog](seafloor.html?type=hill) has 335 named records. Of the 290 valid mapped outlines, 289 have paired summit cuts and Lontor has a documented grid coverage limit. At 100 m below summit, 240 hills have widths on both cuts and 170 have closed upper footprints with area and volume estimates. [Hill sources and method](../research/seafloor-gazetteer-v1.md#hills)
+
+The [Ridge atlas](ridges.html) surveys all 221 mapped lines in the 400-record catalog. Select a station to see a depth section next to the along-ridge chart. The survey found supported crests at 1,119 sections across 209 ridges, including 951 widths at 500 m below crest. [Ridge sources and method](../research/seafloor-gazetteer-v1.md#ridges)
+
+The [Basin atlas](basins.html) surveys all 73 mapped outlines in the 277-record catalog. It has depth distributions for 72 basins, including estimated area by depth band and volume below 3,000 m. Select a depth band to highlight its samples on the map. [Basin sources and method](../research/seafloor-gazetteer-v1.md#basins)
+
+The [Fracture zone atlas](ridges.html?type=fracture-zone) has 2,606 sections with paired flank depths along all 143 mapped traces in the 157-record catalog. The atlas plots the signed difference from one section to the next and records local trough dimensions where the terrain supports them. [Fracture zone sources and method](../research/seafloor-gazetteer-v1.md#fracture-zones)
+
+The [Guyot catalog](seafloor.html?type=guyot) keeps 203 records and has paired summit profiles for all 82 with valid mapped outlines. Of those, 79 resolve two widths at 100 m below the summit and 76 have closed upper footprints. The inset shows how much of each closed footprint lies within 50 m of the summit. [Guyot sources and method](../research/seafloor-gazetteer-v1.md#guyots)
+
+The [Guyot Group Atlas](basins.html?type=guyots) maps six outlines under the exact `Guyots` term. It shows local relief, resolved highs, and 18 closed summit caps. [Guyot group sources and method](../research/seafloor-gazetteer-v1.md#guyot-groups)
+
+The [Bank atlas](basins.html?type=bank) keeps 417 named records and surveys all 55 mapped outlines. It has depth distributions for 53 banks and lets you highlight seabed shallower than 50, 100, or 200 m on their maps. [Bank sources and method](../research/seafloor-gazetteer-v1.md#banks)
+
+The [Knoll catalog](seafloor.html?type=knoll) keeps 196 named records and has paired cuts for all 102 with valid outlines. At 100 m below the summit, 86 have widths on both cuts and 64 have closed footprints with area and volume estimates. The comparison shows how much wider one surveyed cut is than the other at that depth. [Knoll sources and method](../research/seafloor-gazetteer-v1.md#knolls)
+
+The [Peak catalog](seafloor.html?type=peak) keeps all 13 named peaks, with nine paired summit profiles, five supported pairs of widths at 100 m below summit, and seven closed upper footprints. Ferraz retains its gazetteer measurements and a grid coverage receipt. [Peak sources and method](../research/seafloor-gazetteer-v1.md#peaks)
+
+The [Valley atlas](ridges.html?type=valley) keeps 102 records, with repeated sections along 66 mapped lines and [depth maps for nine outlines](basins.html?type=valley). The grid supports 238 floor measurements across 55 valleys, including 190 widths at 100 m above the local floor. [Valley sources and method](../research/seafloor-gazetteer-v1.md#valleys)
+
+The [Escarpment atlas](ridges.html?type=escarpment) keeps 74 records, with two-sided depth steps and local 2 km slopes along mapped edges. It surveyed 49 lines and [seven outlines](basins.html?type=escarpment), yielding supported measurements for 53 distinct escarpments. [Escarpment sources and method](../research/seafloor-gazetteer-v1.md#escarpments)
+
+The [Spur atlas](ridges.html?type=spur) keeps 72 records, with crest depths, side relief, and widths along 34 mapped lines and depth distributions for [24 mapped outlines](basins.html?type=spur). [Spur sources and method](../research/seafloor-gazetteer-v1.md#spurs)
+
+The [Rise atlas](ridges.html?type=rise) keeps 96 records, with central depth, flank relief, and trace-connected widths along 27 mapped lines. [Depth maps for 21 mapped outlines](basins.html?type=rise) use finer bands on shallow rises. [Rise sources and method](../research/seafloor-gazetteer-v1.md#rises)
+
+The [Seamount group atlas](ridges.html?type=seamounts) keeps all 124 records named `Seamounts`. It shows separate highs on cross-sections along 39 mapped lines and highlights shallow patches at selectable depths in [40 mapped outlines](basins.html?type=seamounts). [Seamount group sources and method](../research/seafloor-gazetteer-v1.md#seamount-groups)
+
+The [Terrace atlas](ridges.html?type=terrace) keeps all 35 records and shows gentle spans and the slopes that bound them along eight mapped lines. The [15 outline maps](basins.html?type=terrace) pair depth bands with a slope layer. [Terrace sources and method](../research/seafloor-gazetteer-v1.md#terraces)
+
+The [Sea-channel atlas](ridges.html?type=sea-channel) keeps all 52 records named `Sea Channel` or `Seachannel`. It shows floor depths, widths, and longitudinal grade along 39 mapped routes. [Sea-channel sources and method](../research/seafloor-gazetteer-v1.md#sea-channels)
+
+The [Channel Atlas](ridges.html?type=channel) keeps all 19 records with the exact term `Channel`. All seven mapped lines support floor measurements and along-line grades. [Channel sources and results](../research/seafloor-gazetteer-v1.md#channels)
+
+The [Plateau atlas](ridges.html?type=plateau) keeps all 60 records. It measures relief and central depth variation along six mapped lines. The [11 outline maps](basins.html?type=plateau) show shallow, gently sloping surfaces and their largest connected patches. [Plateau sources and method](../research/seafloor-gazetteer-v1.md#plateaus)
+
+The [Abyssal Plain atlas](ridges.html?type=abyssal-plain) keeps all 52 records. It measures near-level terrain along three mapped lines and provides depth and slope distributions for [13 outlines](basins.html?type=abyssal-plain). [Abyssal plain sources and method](../research/seafloor-gazetteer-v1.md#abyssal-plains)
+
+The [Plain Atlas](basins.html?type=plain) keeps all five named plains. Two mapped outlines have depth and slope maps, including estimates of seabed area sloping 0.25 degrees or less. [Plain sources and method](../research/seafloor-gazetteer-v1.md#plains)
+
+The [Seamount Province Atlas](basins.html?type=seamount-province) keeps four named provinces. Two mapped outlines show regional relief, grid-resolved highs, and their closest spacing. [Province sources and method](../research/seafloor-gazetteer-v1.md#seamount-provinces)
+
+The [Rift Atlas](ridges.html?type=rift) surveys all three mapped rifts. It links 221 cuts, including 118 with supported local floor depths and relief. [Rift sources and method](../research/seafloor-gazetteer-v1.md#rifts)
+
+The [Valley Group Atlas](ridges.html?type=valleys) keeps the six records under `Valleys`, `Sea Valley`, and `Sea Valleys`, with three outline maps and nine cross-sections. [Valley group sources and method](../research/seafloor-gazetteer-v1.md#valley-groups)
+
+The [Ridge Group Atlas](ridges.html?type=ridges) keeps all eight `Ridges` records. It links 27 supported crests and five outline slope maps. [Ridge group sources and method](../research/seafloor-gazetteer-v1.md#ridge-groups)
+
+The [Levee Atlas](ridges.html?type=levee) surveys all five named levees. It links 53 cross-sections and marks the 23 that resolve crest depth, relief, and width. [Levee sources and method](../research/seafloor-gazetteer-v1.md#levees)
+
+The [Reef atlas](ridges.html?type=reef) keeps all 73 records. It links Ashmore Reef's cross-sections and maps all [21 mapped reef outlines](basins.html?type=reef), including shallow depth bands where at least ten distinct submerged cells support them. [Reef sources and method](../research/seafloor-gazetteer-v1.md#reefs)
+
+The [Reef Group Atlas](ridges.html?type=reefs) keeps all 12 `Reefs` records. It links Portlock's seven sections, Daiktutu's shallow patches, and the native-cell coverage maps for Alamang and Morowali. [Reef group sources and method](../research/seafloor-gazetteer-v1.md#reef-groups)
+
+The [Hill Group Atlas](ridges.html?type=hills) keeps all 66 `Hills` records. It measures widths and relief along four mapped lines. The [49 outline maps](basins.html?type=hills) show area-weighted depth and, where supported, local relief and the spacing of resolved highs. [Hill group sources and method](../research/seafloor-gazetteer-v1.md#hill-groups)
+
+The [Fan Atlas](ridges.html?type=fan) keeps all 25 named submarine fans. It shows cross-fan slopes and grades between adjacent cuts along six mapped lines. The [six outline maps](basins.html?type=fan) compare depth and slope over mapped fan areas. [Fan sources and method](../research/seafloor-gazetteer-v1.md#fans)
+
+The [Hole Atlas](ridges.html?type=hole) keeps all 29 named submarine holes. It shows floor depth, relief, and widths along two mapped lines. The [seven outline maps](basins.html?type=hole) show the patch connected to the deepest sampled cell at three depth levels. [Hole sources and method](../research/seafloor-gazetteer-v1.md#holes)
+
+The [Caldera Atlas](basins.html?type=caldera) keeps all 11 named records. Eight mapped outlines have depth and floor-patch maps. Four of those contain 20 enclosed depressions with area, dimensions, and volume estimates. [Caldera sources and method](../research/seafloor-gazetteer-v1.md#calderas)
+
+The [Shoal Atlas](basins.html?type=shoal) keeps all 25 named shoals. It shows shallow areas and connected patch dimensions where the grid supports them, and draws the contributing grid cells where a mapped shoal has insufficient coverage. [Shoal sources and method](../research/seafloor-gazetteer-v1.md#shoals)
+
+The [Gap Atlas](ridges.html?type=gap) keeps all 20 named seafloor gaps. It measures floor depth, relief, width, and grade along six mapped lines. The [seven outline maps](basins.html?type=gap) show depth distributions and, where supported, the deepest connected route between the ends. [Gap sources and method](../research/seafloor-gazetteer-v1.md#gaps)
+
+The [Canyon Group Atlas](ridges.html?type=canyons) keeps all 19 `Canyons` records. It measures the separate floors resolved on a cut and provides [depth and slope maps](basins.html?type=canyons) for 11 outlines. [Canyon group sources and method](../research/seafloor-gazetteer-v1.md#canyon-groups)
+
+The [Shelf Atlas](ridges.html?type=shelf) keeps all 18 named shelves. Five line surveys measure central depth and local transitions into steeper terrain, and [four outline maps](basins.html?type=shelf) show where shallow depth overlaps gentle slope. [Shelf sources and method](../research/seafloor-gazetteer-v1.md#shelves)
+
+The [Slope Atlas](ridges.html?type=slope) covers all 12 named slope records, with 50 sustained descents on two mapped lines and five maps of slope classes across the gazetteer outlines. [Slope sources and method](../research/seafloor-gazetteer-v1.md#slopes)
+
+The [Knoll Group Atlas](ridges.html?type=knolls) keeps all 17 `Knolls` records. Its [11 outline maps](basins.html?type=knolls) show local relief, grid-resolved highs, and the size of closed summit caps. [Knoll group sources and method](../research/seafloor-gazetteer-v1.md#knoll-groups)
+
+The [Seamount Chain Atlas](ridges.html?type=seamount-chain) covers all 16 named chains. It shows widths and spacing along mapped lines and [relief and separated highs](basins.html?type=seamount-chain) inside seven outlines. [Chain sources and method](../research/seafloor-gazetteer-v1.md#seamount-chains)
+
+The [Passage Atlas](ridges.html?type=passage) keeps all 13 named passages. Seven line surveys measure local floor depth, relief, and widths. The [corridor maps](basins.html?type=passage) give the limiting depth along the deepest connected grid route near each mapped line. [Passage sources and method](../research/seafloor-gazetteer-v1.md#passages)
+
+The [Saddle Atlas](basins.html?type=saddle) keeps all 13 named saddles. Nine have depth maps, and three have paired perpendicular sections that show the dip and the crest through the same grid cell. [Saddle sources and method](../research/seafloor-gazetteer-v1.md#saddles)
+
+See the [public preview edition](../about.html#status) for coverage and limitations, and the [research and evidence index](../research/README.md) for working data and source records. Depth research has advanced beyond the generated release snapshots described below. Those exports and their counts remain version-specific; the browser and compiled query data do not automatically inherit newer research records.
+
+## Earlier release and route review
+
+The following description preserves the earlier candidate and route-review snapshot. Consult the [working collections](#current-research-and-public-preview) and [preview edition](../about.html#status) for their respective counts.
+
 This is a source-backed naming, measurement, and geography ledger, not a global
 census. The browser page reads versioned research files. It also uses
 the source-evidence and property ledgers embedded in the object/state crosswalk:

@@ -4,3 +4,4 @@ exclude:
   - "atlas/data/*.nc"
   - "atlas/data/geomar-agulhas/*.nc"
   - "research/source-data/**/*.pdf"
+  - "research/source-data/seafloor-gazetteer-v1/*.zip"

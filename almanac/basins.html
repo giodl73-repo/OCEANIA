@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore depth distributions and area across mapped GEBCO seafloor features including basins, banks, rises, and seamount groups.">
+  <title>Basins · Ocean States of the World</title>
+  <link rel="stylesheet" href="public-map.css">
+  <link rel="stylesheet" href="seafloor.css">
+  <script src="area-survey.js" defer></script>
+</head>
+<body>
+  <a class="skip" id="basin-skip" href="#main">Skip to the basin atlas</a>
+  <header>
+    <a class="brand" href="../">OSW <span>Ocean States of the World</span></a>
+    <nav aria-label="Atlas"><a href="seafloor.html">Seafloor profiles</a><a href="seafloor-inventory.html">Full inventory</a><a id="basin-line-atlas" href="ridges.html?type=plateau" hidden>All plateaus</a><a id="basin-method" href="../research/seafloor-gazetteer-v1.md#basins">Sources and method</a></nav>
+  </header>
+  <main id="main" class="seafloor basin-page">
+    <h1 id="basin-title">Basins</h1>
+    <p class="lead" id="basin-lead">See where a basin deepens and how much of its mapped seabed lies at each depth.</p>
+    <p id="basin-status" role="status">Loading basin measurements…</p>
+    <div id="basin-atlas" hidden>
+      <section class="map-panel" aria-labelledby="basin-name">
+        <div class="inventory-controls">
+          <label for="basin-search">Name or GEBCO ID<input id="basin-search" type="search" autocomplete="off"></label>
+          <div><label for="basin-coverage">Coverage</label><select id="basin-coverage">
+            <option value="all">All basins</option><option value="measured">With a depth distribution</option>
+            <option value="limited">Mapped outlines with coverage limits</option><option value="gazetteer">Gazetteer record</option>
+          </select></div>
+          <div><label id="basin-selector-label" for="basin-select">Basin</label><select id="basin-select"></select></div>
+        </div>
+        <p id="basin-matches" role="status"></p>
+        <div id="basin-record" hidden>
+          <h2 id="basin-name"></h2>
+          <dl id="basin-facts" class="profile-metrics"></dl>
+          <p id="basin-limit" class="profile-note" hidden></p>
+          <p class="catalog-record-links"><a id="basin-gazetteer">Gazetteer record</a><a id="basin-inventory">Local terrain map, sections and dimensions</a><a id="basin-line-survey" hidden>Open the cross-sections</a><a id="basin-link">Link to this basin</a></p>
+        </div>
+      </section>
+      <section id="basin-distribution" class="map-panel" aria-labelledby="basin-distribution-title" hidden>
+        <h2 id="basin-distribution-title">Seabed area by depth</h2>
+        <div id="basin-band-controls">
+          <label for="basin-band" id="basin-band-label">Depth band to highlight</label><select id="basin-band"><option value="">All depth bands</option></select>
+        </div>
+        <p id="basin-band-note" role="status"></p>
+        <div class="basin-plots">
+          <figure>
+            <svg id="basin-map" class="basin-map" role="img" aria-label="Basin depth samples in an equal-area view" viewBox="0 0 560 360"></svg>
+            <figcaption id="basin-map-caption">Equal-area view. Gold marks the deepest sampled cell. Grey marks samples without an eligible submerged grid reading.</figcaption>
+          </figure>
+          <figure id="basin-histogram-figure">
+            <svg id="basin-histogram" class="basin-chart" role="img" aria-label="Share of sampled seabed area by depth band" viewBox="0 0 560 360"></svg>
+            <figcaption id="basin-chart-caption">Each bar is the share of sampled submerged area in a 500 m depth band. The map uses the same depth colours.</figcaption>
+          </figure>
+        </div>
+        <p id="basin-sampling" class="profile-note"></p>
+        <details id="basin-depth-table">
+          <summary>Browse the depth-band table</summary>
+          <div class="ridge-table-wrap"><table class="trench-table">
+            <thead><tr><th scope="col">Depth band</th><th scope="col">Submerged samples</th><th scope="col">Share of sampled seabed</th><th scope="col">Estimated area</th></tr></thead>
+            <tbody id="basin-rows"></tbody>
+          </table></div>
+        </details>
+        <p class="catalog-record-links"><a id="basin-csv">Download depth bands (CSV)</a><a id="basin-slope-csv" hidden>Download slope bands (CSV)</a><a id="basin-highs-csv" hidden>Download highs and caps (CSV)</a><a id="basin-download" href="basin-data.json" download>Download basin measurements and source receipt (JSON)</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

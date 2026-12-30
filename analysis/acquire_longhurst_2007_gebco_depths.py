@@ -92,32 +92,34 @@ def sha256(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def parse_ascii_grid(raw: bytes, variable: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def parse_ascii_grid(
+    raw: bytes, variable: str, rows: int = ROWS, columns: int = COLUMNS
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     text = raw.decode("utf-8")
     match = re.search(
-        rf"^{variable}\.{variable}\[{ROWS}\]\[{COLUMNS}\]\n(.*?)\n\n"
-        rf"{variable}\.lat\[{ROWS}\]\n([^\n]+)\n\n"
-        rf"{variable}\.lon\[{COLUMNS}\]\n([^\n]+)",
+        rf"^{variable}\.{variable}\[{rows}\]\[{columns}\]\n(.*?)\n\n"
+        rf"{variable}\.lat\[{rows}\]\n([^\n]+)\n\n"
+        rf"{variable}\.lon\[{columns}\]\n([^\n]+)",
         text,
         flags=re.MULTILINE | re.DOTALL,
     )
     if not match:
-        raise ValueError(f"cannot parse {variable} global grid")
-    values = np.empty((ROWS, COLUMNS), dtype=np.int16)
+        raise ValueError(f"cannot parse {variable} grid")
+    values = np.empty((rows, columns), dtype=np.int16)
     lines = match.group(1).splitlines()
-    if len(lines) != ROWS:
+    if len(lines) != rows:
         raise ValueError(f"wrong {variable} row count")
     for expected, line in enumerate(lines):
         prefix, payload = line.split("]", 1)
         if int(prefix[1:]) != expected:
             raise ValueError(f"nonsequential {variable} row")
         row = np.fromstring(payload.lstrip(", "), dtype=np.int16, sep=",")
-        if row.size != COLUMNS:
+        if row.size != columns:
             raise ValueError(f"wrong {variable} column count at row {expected}")
         values[expected] = row
     latitudes = np.fromstring(match.group(2), dtype=np.float64, sep=",")
     longitudes = np.fromstring(match.group(3), dtype=np.float64, sep=",")
-    if latitudes.size != ROWS or longitudes.size != COLUMNS:
+    if latitudes.size != rows or longitudes.size != columns:
         raise ValueError(f"wrong {variable} coordinate count")
     return values, latitudes, longitudes
 

@@ -165,7 +165,7 @@ behavior are classified in the next Specification Baseline stage.
 - [Mission](MISSION.md)
 - [CONOPS](CONOPS.md)
 - [PITFALL register](../../design/pitfalls/README.md)
-- [Central roadmap](../../ROADMAP.md)
+- [Central roadmap](../../plans/ROADMAP.md)
 - [Native roles](../../.roles/ROLE.md)
 
 The native-role fixed-point review is recorded in
