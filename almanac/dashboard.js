@@ -108,7 +108,9 @@
     try {
     const selection=await active.request('dashboard_select',request);
     if(generation!==renderGeneration||active!==client)return;
-    const ids=new Set(selection.ids),visible=data.entries.filter(r=>ids.has(r.id)),updates=selection.changed_count;
+    const ids=new Set(selection.ids),updates=selection.changed_count;
+    const records=new Map(data.entries.map(row=>[row.id,row]));
+    const visible=request.text.trim() ? selection.ids.map(id=>records.get(id)) : data.entries.filter(row=>ids.has(row.id));
     window.oswDashboardSelection={request,result:selection};
     const grid=$('dashboard-grid');grid.replaceChildren();
     for(const row of visible) {
