@@ -10,6 +10,7 @@ struct Selection {
     #[serde(default)]
     text: String,
     record_type: Option<String>,
+    basin: Option<String>,
     metric: String,
     view_box: Option<[f64; 4]>,
     #[serde(default)]
@@ -107,6 +108,57 @@ pub fn validate(bundle: &Bundle) -> Result<(), String> {
     Ok(())
 }
 
+fn search_words(text: &str) -> String {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .map(str::to_lowercase)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn question_topic(text: &str) -> String {
+    let normalized = search_words(text);
+    let mut topic = normalized.as_str();
+    let prefixes = [
+        "where can i find ",
+        "where is ",
+        "what is ",
+        "what are ",
+        "can you show me ",
+        "can i find ",
+        "do you have ",
+        "please ",
+        "show me ",
+        "find ",
+        "the ",
+        "any ",
+    ];
+    while let Some(rest) = prefixes
+        .iter()
+        .find_map(|prefix| topic.strip_prefix(prefix))
+    {
+        topic = rest;
+    }
+    topic.to_owned()
+}
+
+fn search_rank(row: &Value, topic: &str) -> (u8, String, String) {
+    let label = search_words(row["label"].as_str().unwrap_or_default());
+    let contains = format!(" {label} ").contains(&format!(" {topic} "));
+    let rank = if label == topic {
+        0
+    } else if contains {
+        1
+    } else {
+        2
+    };
+    (
+        rank,
+        label,
+        row["id"].as_str().unwrap_or_default().to_owned(),
+    )
+}
+
 impl Store {
     pub fn dashboard_select(&self, bytes: &[u8]) -> Result<Value, String> {
         let request: Selection = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
@@ -143,44 +195,66 @@ impl Store {
         {
             return Err("Unresolved or duplicate dashboard changed ID".into());
         }
-        let mut query = json!({"collection":"objects","filters":[{"field":"dashboard_search","op":"contains","value":request.text.trim()}],"sort":{"field":"label"},"limit":500,"offset":0});
+        let mut filters = vec![json!({"field":"dashboard_search","op":"contains","value":""})];
+        if let Some(basin) = &request.basin {
+            filters.push(json!({"field":"basin","op":"eq","value":basin}));
+        }
+        let mut query = json!({"collection":"objects","filters":filters,
+                              "sort":{"field":"label"},"limit":500,"offset":0});
         if let Some(kind) = &request.record_type {
             query["record_type"] = json!(kind);
         }
         if request.covered_only {
             query["evidence"] = json!(request.metric);
         }
+        let literal = request.text.trim();
+        let topic = question_topic(literal);
         let mut ids = Vec::new();
-        loop {
-            let result = self.execute(&serde_json::to_vec(&query).map_err(|e| e.to_string())?);
-            if result["ok"] != true {
-                return Err(result["error"]
-                    .as_str()
-                    .unwrap_or("Dashboard query failed")
-                    .to_owned());
-            }
-            let rows = result["rows"]
-                .as_array()
-                .ok_or("Missing dashboard query rows")?;
-            ids.extend(
-                rows.iter()
-                    .filter_map(|r| r["id"].as_str())
-                    .map(str::to_owned),
-            );
-            if ids.len()
-                >= result["total"]
+        for text in [
+            Some(literal),
+            (!topic.is_empty() && topic != literal.to_lowercase()).then_some(topic.as_str()),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            query["offset"] = json!(0);
+            query["filters"][0]["value"] = json!(text);
+            loop {
+                let result = self.execute(&serde_json::to_vec(&query).map_err(|e| e.to_string())?);
+                if result["ok"] != true {
+                    return Err(result["error"]
+                        .as_str()
+                        .unwrap_or("Dashboard query failed")
+                        .to_owned());
+                }
+                let rows = result["rows"]
+                    .as_array()
+                    .ok_or("Missing dashboard query rows")?;
+                ids.extend(
+                    rows.iter()
+                        .filter_map(|r| r["id"].as_str())
+                        .map(str::to_owned),
+                );
+                let total = result["total"]
                     .as_u64()
-                    .ok_or("Missing dashboard query total")? as usize
-            {
+                    .ok_or("Missing dashboard query total")? as usize;
+                if ids.len() >= total {
+                    break;
+                }
+                if rows.is_empty() {
+                    return Err("Incomplete dashboard query page".into());
+                }
+                query["offset"] = json!(ids.len());
+            }
+            if request.changed_only {
+                ids.retain(|id| changed.contains(id.as_str()));
+            }
+            if !ids.is_empty() {
                 break;
             }
-            if rows.is_empty() {
-                return Err("Incomplete dashboard query page".into());
-            }
-            query["offset"] = json!(ids.len());
         }
-        if request.changed_only {
-            ids.retain(|id| changed.contains(id.as_str()));
+        if !topic.is_empty() {
+            ids.sort_by_cached_key(|id| search_rank(&objects[self.ids["objects"][id]], &topic));
         }
         let beck_scene = if self.bundle.manifest.get("dashboard_receipt").is_some() {
             crate::dashboard_beck::scene(
@@ -214,6 +288,39 @@ impl Store {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn question_retry_ranks_exact_names_and_keeps_dashboard_filters() {
+        let rows = json!([
+            {"id":"current:system","label":"A Gulf Stream System","type":"named_current",
+                "basin":"North Atlantic","dashboard_search":"A Gulf Stream System North Atlantic",
+                "capabilities":{"reference_route":1}},
+            {"id":"current:exact","label":"Gulf Stream","type":"named_current",
+                "basin":"North Atlantic","dashboard_search":"Gulf Stream North Atlantic",
+                "capabilities":{"reference_route":0}},
+            {"id":"eddy:same","label":"Gulf Stream","type":"named_eddy",
+                "basin":"Black Sea","dashboard_search":"Gulf Stream Black Sea",
+                "capabilities":{"reference_route":1}}
+        ]);
+        let bundle = json!({"schema":"osw.query-bundle.v1","manifest":{},
+                            "collections":{"objects":rows}});
+        let store = Store::load(&serde_json::to_vec(&bundle).unwrap()).unwrap();
+        let mut request = json!({"metric":"reference_route","text":"Where can I find the Gulf Stream?",
+                                 "record_type":"named_current","basin":"North Atlantic"});
+        let select = |request: &Value| {
+            store
+                .dashboard_select(&serde_json::to_vec(request).unwrap())
+                .unwrap()
+        };
+        assert_eq!(
+            select(&request)["ids"],
+            json!(["current:exact", "current:system"])
+        );
+        request["covered_only"] = json!(true);
+        assert_eq!(select(&request)["ids"], json!(["current:system"]));
+        request["basin"] = json!("Black Sea");
+        assert_eq!(select(&request)["ids"], json!([]));
+    }
+
     #[test]
     fn selection_keeps_records_beyond_a_query_page() {
         let rows: Vec<_> = (0..640).map(|i| json!({"id":format!("current:{i:04}"),
