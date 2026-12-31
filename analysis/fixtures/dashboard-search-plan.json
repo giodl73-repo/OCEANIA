@@ -1,0 +1,17 @@
+{
+  "schema": "charter.search-plan.v1",
+  "window": 5,
+  "cases": [
+    {"id":"exact","query":"California Current","expect":{"kind":"ranked","ids":["current:california"],"within":1}},
+    {"id":"question","query":"Where can I find the California Current?","expect":{"kind":"ranked","ids":["current:california"],"within":1}},
+    {"id":"gulf-stream","query":"What is the Gulf Stream?","expect":{"kind":"ranked","ids":["current:gulf-stream"],"within":1}},
+    {"id":"kuroshio","query":"Show me the Kuroshio Current","filters":{"basin":"North Pacific"},"expect":{"kind":"ranked","ids":["current:kuroshio"],"within":1}},
+    {"id":"agulhas-return","query":"Where can I find the Agulhas Return Current?","expect":{"kind":"ranked","ids":["current:agulhas-return"],"within":1}},
+    {"id":"kraken","query":"Can you show me Kraken?","filters":{"record_type":"named_eddy"},"expect":{"kind":"ranked","ids":["eddy:horizon:loop-60-primary","eddy:published:kraken-2013"],"within":1}},
+    {"id":"batumi","query":"What is the Batumi Eddy?","expect":{"kind":"ranked","ids":["eddy:geography:batumi-eddy-region"],"within":1}},
+    {"id":"red-sea","query":"Show me the Red Sea saline overflow","expect":{"kind":"ranked","ids":["current:red-sea-saline-overflow"],"within":1}},
+    {"id":"alternate-name","query":"The East Wind Drift","expect":{"kind":"ranked","ids":["current:antarctic-coastal"],"within":1}},
+    {"id":"wrong-basin","query":"California Current","filters":{"basin":"Black Sea"},"expect":{"kind":"empty"}},
+    {"id":"unknown","query":"Show me the nonexistent Neptune Gyre","expect":{"kind":"empty"}}
+  ]
+}

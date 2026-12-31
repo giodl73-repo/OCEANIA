@@ -17,3 +17,29 @@ jobs:
         run: rustup toolchain install 1.95.0 --profile minimal --target wasm32-unknown-unknown
       - name: Build the browser engine
         run: cargo +1.95.0 build --locked --release --target wasm32-unknown-unknown --lib --manifest-path rust/osw-query/Cargo.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v6
+        with:
+          repository: giodl73-repo/CHARTER
+          ref: bd90659d69852a596de0431514882133c6f6c7ba
+          path: .charter
+          persist-credentials: false
+      - name: Verify checked-in and rebuilt dashboard search
+        run: |
+          node analysis/capture_dashboard_search.mjs "$RUNNER_TEMP/search-shipped.json"
+          node analysis/capture_dashboard_search.mjs "$RUNNER_TEMP/search-rebuilt.json" rust/osw-query/target/wasm32-unknown-unknown/release/osw_query.wasm
+          for engine in shipped rebuilt; do
+            cargo +1.95.0 run --quiet --locked --manifest-path .charter/projects/search/Cargo.toml -- \
+              analysis/fixtures/dashboard-search-plan.json "$RUNNER_TEMP/search-$engine.json" \
+              > "$RUNNER_TEMP/search-$engine-report.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-search-evidence
+          path: |
+            analysis/fixtures/dashboard-search-plan.json
+            ${{ runner.temp }}/search-*.json
